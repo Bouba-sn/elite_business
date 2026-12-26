@@ -1,0 +1,14 @@
+{
+  "name": "elite-business-ecommerce",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Elite Business — boutique e-commerce technologique (assets frontend)",
+  "scripts": {
+    "dev": "tailwindcss -i ./resources/css/app.css -o ./public/assets/css/app.css --watch",
+    "build": "tailwindcss -i ./resources/css/app.css -o ./public/assets/css/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.9",
+    "tailwindcss": "^3.4.17"
+  }
+}

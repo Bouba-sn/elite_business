@@ -1,0 +1,258 @@
+<?php \App\Core\View::start('content'); ?>
+
+<div class="max-w-5xl mx-auto space-y-6">
+    
+    <!-- Header & Breadcrumb -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-gold-400 font-semibold mb-1">
+                <a href="<?= route('admin.dashboard') ?>" class="hover:underline">Dashboard</a> &gt; 
+                <a href="<?= route('admin.products') ?>" class="hover:underline">Produits</a> &gt; 
+                <span class="text-gray-400">Nouveau Produit</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white">
+                Ajouter un Nouveau Produit
+            </h1>
+            <p class="text-xs text-gray-400 mt-1">Créez une nouvelle fiche produit dans votre catalogue avec prix, stock et caractéristiques.</p>
+        </div>
+
+        <a href="<?= route('admin.products') ?>" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:text-white glass-panel transition-all self-start sm:self-auto">
+            &larr; Retour à la liste
+        </a>
+    </div>
+
+    <!-- Create Product Form -->
+    <form action="<?= route('admin.products.store') ?>" method="POST" enctype="multipart/form-data" class="space-y-6" id="create-product-form">
+        <?= csrf_field() ?>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Colonne Principale (2 colonnes) : Infos de base, description, prix -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Carte Informations Générales -->
+                <div class="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
+                    <h2 class="text-base font-bold text-white border-b border-white/10 pb-3">
+                        Informations Principales
+                    </h2>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="name">
+                            Nom du Produit <span class="text-rose-400">*</span>
+                        </label>
+                        <input type="text" name="name" id="name" required placeholder="Ex: ASUS ROG Strix G16 (2024) - Intel i7, RTX 4070" 
+                               class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="category_id">
+                                Catégorie <span class="text-rose-400">*</span>
+                            </label>
+                            <select name="category_id" id="category_id" required 
+                                    class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none cursor-pointer">
+                                <option value="">-- Sélectionner une catégorie --</option>
+                                <?php foreach ($categories as $cat): ?>
+                                    <option value="<?= $cat['id'] ?>"><?= e($cat['name']) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="brand_id">
+                                Marque (Optionnel)
+                            </label>
+                            <select name="brand_id" id="brand_id" 
+                                    class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none cursor-pointer">
+                                <option value="">-- Aucune marque --</option>
+                                <?php foreach ($brands as $brand): ?>
+                                    <option value="<?= $brand['id'] ?>"><?= e($brand['name']) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="short_description">
+                            Description Courte (Résumé)
+                        </label>
+                        <input type="text" name="short_description" id="short_description" placeholder="Ex: Écran 16'' 240Hz, Core i7-13650HX, 16 Go DDR5, 1 To NVMe SSD" 
+                               class="w-full bg-[#12141c] text-white text-xs px-4 py-2.5 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="description">
+                            Description Complète & Spécifications Techniques
+                        </label>
+                        <textarea name="description" id="description" rows="5" placeholder="Détaillez le produit, ses caractéristiques (processeur, RAM, stockage, connectique, garantie)..." 
+                                  class="w-full bg-[#12141c] text-white text-xs p-4 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all"></textarea>
+                    </div>
+                </div>
+
+                <!-- Carte Tarification & Inventaire -->
+                <div class="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
+                    <h2 class="text-base font-bold text-white border-b border-white/10 pb-3">
+                        Tarification & Gestion des Stocks
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="price">
+                                Prix Standard (FCFA) <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="number" step="1" min="0" name="price" id="price" required placeholder="Ex: 850000" 
+                                   class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="sale_price">
+                                Prix Promotionnel (FCFA, optionnel)
+                            </label>
+                            <input type="number" step="1" min="0" name="sale_price" id="sale_price" placeholder="Ex: 799000" 
+                                   class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                            <span class="text-[10px] text-gray-500 mt-1 block">Laissez vide si le produit n'est pas en promotion.</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="stock">
+                                Quantité en Stock Initial <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="number" min="0" name="stock" id="stock" value="5" required 
+                                   class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="sku">
+                                Référence / Code SKU <span class="text-rose-400">*</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="text" name="sku" id="sku" required placeholder="Ex: LAP-ROG-G16" 
+                                       class="flex-1 bg-[#12141c] text-white font-mono text-xs px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                                <button type="button" id="btn-gen-sku" class="px-3 py-2 bg-white/5 hover:bg-white/10 text-gold-400 text-xs font-semibold rounded-xl border border-white/10 hover:border-gold-400/40 transition-all shrink-0">
+                                    Générer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Colonne Latérale (1 colonne) : Image, Visibilité, Enregistrement -->
+            <div class="space-y-6">
+                
+                <!-- Carte Image du Produit -->
+                <div class="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
+                    <h2 class="text-base font-bold text-white border-b border-white/10 pb-3">
+                        Image du Produit
+                    </h2>
+
+                    <!-- Image Preview -->
+                    <div class="w-full h-48 rounded-2xl bg-[#12141c] border border-dashed border-white/20 flex flex-col items-center justify-center overflow-hidden relative group" id="preview-container">
+                        <img id="image-preview" src="<?= asset('images/products/sneakers-3d.png') ?>" alt="Prévisualisation" class="w-full h-full object-contain p-2">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">
+                            Choisir une image (JPG, PNG, WebP)
+                        </label>
+                        <input type="file" name="image" id="product-image-file" accept="image/*" 
+                               class="w-full text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-black hover:file:bg-gold-400 file:cursor-pointer cursor-pointer">
+                        <span class="text-[10px] text-gray-500 mt-1 block">Une photo par défaut sera utilisée si vous n'en téléversez pas.</span>
+                    </div>
+                </div>
+
+                <!-- Carte Visibilité & Badges -->
+                <div class="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
+                    <h2 class="text-base font-bold text-white border-b border-white/10 pb-3">
+                        Mise en Avant
+                    </h2>
+
+                    <div class="space-y-3 text-xs">
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/15 cursor-pointer transition-all">
+                            <input type="checkbox" name="is_featured" value="1" class="w-4 h-4 rounded text-gold-500 focus:ring-gold-400 bg-gray-900 border-white/20">
+                            <div>
+                                <span class="font-bold text-white block">En Vedette</span>
+                                <span class="text-[10px] text-gray-400">Mettre en avant sur la page d'accueil</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/15 cursor-pointer transition-all">
+                            <input type="checkbox" name="is_popular" value="1" checked class="w-4 h-4 rounded text-gold-500 focus:ring-gold-400 bg-gray-900 border-white/20">
+                            <div>
+                                <span class="font-bold text-white block">Populaire</span>
+                                <span class="text-[10px] text-gray-400">Afficher dans les produits tendance</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/15 cursor-pointer transition-all">
+                            <input type="checkbox" name="is_promo" value="1" class="w-4 h-4 rounded text-gold-500 focus:ring-gold-400 bg-gray-900 border-white/20">
+                            <div>
+                                <span class="font-bold text-white block">Badge Promo</span>
+                                <span class="text-[10px] text-gray-400">Activer l'étiquette promotionnelle</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Boutons d'Action -->
+                <div class="glass-panel p-6 rounded-3xl border border-white/10 space-y-3">
+                    <button type="submit" id="btn-submit-product" 
+                            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-black text-sm shadow-xl shadow-gold-500/25 hover:scale-102 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Enregistrer le Produit</span>
+                    </button>
+
+                    <a href="<?= route('admin.products') ?>" 
+                       class="w-full py-2.5 px-4 rounded-xl text-center text-xs font-semibold text-gray-400 hover:text-white block transition-colors">
+                        Annuler
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // 1. Auto-génération SKU
+    const btnGenSku = document.getElementById('btn-gen-sku');
+    const skuInput = document.getElementById('sku');
+    const nameInput = document.getElementById('name');
+
+    if (btnGenSku && skuInput) {
+        btnGenSku.addEventListener('click', function () {
+            const name = nameInput.value.trim();
+            let prefix = 'EB-PROD';
+            if (name.length > 2) {
+                prefix = name.substring(0, 3).toUpperCase().replace(/[^A-Z0-9]/g, 'EB');
+            }
+            const randomCode = Math.floor(1000 + Math.random() * 9000);
+            skuInput.value = `${prefix}-${randomCode}`;
+        });
+    }
+
+    // 2. Prévisualisation de l'image
+    const imageInput = document.getElementById('product-image-file');
+    const imagePreview = document.getElementById('image-preview');
+
+    if (imageInput && imagePreview) {
+        imageInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    imagePreview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+});
+</script>
+
+<?php \App\Core\View::stop(); ?>

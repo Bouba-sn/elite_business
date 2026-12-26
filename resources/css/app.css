@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#04091a] text-slate-200 font-sans antialiased selection:bg-sky-500 selection:text-white;
+  }
+}
+
+/* Custom sleek blue scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #050a1c;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d3268;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* Glassmorphism & Obsidian Surface Panels */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(14, 24, 52, 0.8) 0%, rgba(7, 13, 32, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-dropdown {
+  background: rgba(7, 13, 32, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+/* Élite Business Blue & Chrome Metallic Gradients */
+.elite-gradient-text,
+.gold-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #dbeafe 40%, #38bdf8 75%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.elite-gradient-bg,
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 45%, #1d4ed8 100%);
+}
+
+.elite-glow,
+.gold-glow {
+  box-shadow: 0 0 38px rgba(14, 165, 233, 0.25), 0 14px 36px rgba(2, 6, 23, 0.65);
+}
+
+.elite-glow-hover:hover,
+.gold-glow-hover:hover {
+  box-shadow: 0 0 46px rgba(56, 189, 248, 0.36), 0 18px 40px rgba(2, 6, 23, 0.72);
+}
+
+/* =========================================================
+   SONORA-INSPIRED ROYAL BLUE EDITORIAL HERO & LIGHT STUDIO
+   ========================================================= */
+/* =========================================================
+   ÉLITE BUSINESS — ROYAL COBALT HERO & SEAMLESS 3D PODIUM
+   ========================================================= */
+.mockup-hero-bg {
+  background:
+    radial-gradient(780px circle at 70% 48%, rgba(22, 92, 232, 0.72) 0%, rgba(12, 39, 130, 0.55) 42%, transparent 74%),
+    radial-gradient(540px circle at 88% 22%, rgba(30, 110, 245, 0.28) 0%, transparent 62%),
+    radial-gradient(580px circle at 12% 85%, rgba(10, 44, 160, 0.38) 0%, transparent 64%),
+    linear-gradient(125deg, #020826 0%, #031344 45%, #07227a 78%, #030e3b 100%);
+}
+
+.mockup-beam {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(37, 99, 235, 0.08) 50%, transparent 80%);
+  transform: rotate(-22deg);
+  filter: blur(44px);
+}
+
+.hero-podium-blend {
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.48) 74%, transparent 96%);
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.48) 74%, transparent 96%);
+}
+
+.podium-hotspot {
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.podium-hotspot:hover .podium-tooltip {
+  opacity: 1;
+  transform: translate(-50%, -8px);
+  pointer-events: auto;
+}
+
+.podium-tooltip {
+  opacity: 0;
+  transform: translate(-50%, 0px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+
+.sonora-hero-bg {
+  background:
+    radial-gradient(900px circle at 72% 46%, rgba(37, 99, 235, 0.58) 0%, rgba(12, 42, 168, 0.32) 42%, transparent 72%),
+    radial-gradient(620px circle at 18% 82%, rgba(14, 165, 233, 0.26) 0%, transparent 65%),
+    linear-gradient(135deg, #03156e 0%, #051d8a 38%, #04125c 72%, #020933 100%);
+}
+
+.sonora-precision-bg {
+  background:
+    radial-gradient(760px circle at 50% 50%, rgba(29, 78, 216, 0.42) 0%, rgba(4, 18, 92, 0.25) 48%, transparent 75%),
+    linear-gradient(180deg, #020933 0%, #03114f 50%, #040c30 100%);
+}
+
+.sonora-studio-light {
+  background:
+    radial-gradient(850px circle at 50% 34%, #ffffff 0%, #e7edf6 46%, #cfd9e7 100%);
+}
+
+/* Deep Royal Cobalt 3D Showroom Dome — Harmonized with Hero Podium & Zero-Fringe 3D Assets */
+.elite-studio-dome {
+  background:
+    radial-gradient(740px circle at 50% 42%, rgba(26, 108, 255, 0.34) 0%, rgba(11, 38, 130, 0.28) 42%, transparent 72%),
+    radial-gradient(520px circle at 50% 72%, rgba(56, 189, 248, 0.16) 0%, transparent 64%),
+    linear-gradient(180deg, #030926 0%, #051447 48%, #030a2b 100%);
+}
+
+.studio-pedestal-ring {
+  background:
+    radial-gradient(ellipse at center, rgba(56, 189, 248, 0.34) 0%, rgba(29, 78, 216, 0.22) 38%, rgba(2, 8, 32, 0.85) 68%, transparent 78%);
+  box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.35), 0 18px 42px rgba(2, 6, 23, 0.78);
+}
+
+.studio-floating-3d {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  filter: drop-shadow(0 26px 34px rgba(1, 5, 22, 0.78));
+}
+
+.studio-ground-shadow {
+  background: radial-gradient(ellipse at center, rgba(1, 5, 22, 0.76) 0%, rgba(1, 5, 22, 0.32) 48%, transparent 74%);
+}
+
+@keyframes heroLevitate {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+
+.animate-hero-levitate {
+  animation: heroLevitate 5.4s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.pin-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 2px solid #38bdf8;
+  animation: pulseRing 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* =========================================================
+   AGENTIX-INSPIRED BLUE DASHBOARD DESIGN SYSTEM
+   ========================================================= */
+.dash-shell {
+  background-color: #060911;
+  background-image:
+    radial-gradient(650px circle at 82% 8%, rgba(14, 165, 233, 0.16), transparent 60%),
+    radial-gradient(500px circle at 18% 92%, rgba(37, 99, 235, 0.1), transparent 60%);
+}
+
+.dash-card {
+  background: linear-gradient(180deg, rgba(15, 21, 34, 0.92) 0%, rgba(10, 14, 24, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.dash-card:hover {
+  border-color: rgba(56, 189, 248, 0.24);
+}
+
+.dash-hero-blue {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 48%, #2563eb 100%);
+  box-shadow: 0 16px 40px rgba(14, 165, 233, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.dash-nav-active {
+  background: #ffffff;
+  color: #070b14 !important;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.22);
+}
+
+.dash-nav-active svg {
+  color: #0284c7 !important;
+}
+
+/* =========================================================
+   3D VIRTUAL BOUTIQUE CARDS & SHOWROOM DEPTH EFFECTS
+   ========================================================= */
+.scene-3d-wrapper {
+  perspective: 1200px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+  position: relative;
+}
+
+.studio-card-stage {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(30, 118, 255, 0.22) 0%, rgba(12, 34, 96, 0.36) 48%, rgba(5, 13, 38, 0.92) 100%);
+}
+
+.studio-contact-shadow {
+  background: radial-gradient(ellipse at center, rgba(1, 5, 20, 0.82) 0%, rgba(1, 5, 20, 0.34) 48%, transparent 74%);
+}
+
+.card-3d-float {
+  transform: translateZ(24px);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 14px 20px rgba(1, 5, 20, 0.62));
+}
+
+.card-3d:hover .card-3d-float {
+  transform: translateZ(44px) translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 22px 28px rgba(1, 5, 20, 0.72));
+}
+
+.card-3d-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 5;
+}
+
+.card-3d:hover .card-3d-sheen {
+  opacity: 1;
+}
+
+.pedestal-glow {
+  background: radial-gradient(ellipse at center, rgba(14, 165, 233, 0.35) 0%, rgba(37, 99, 235, 0.12) 45%, transparent 72%);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-3d {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
