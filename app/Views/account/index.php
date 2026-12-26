@@ -36,12 +36,23 @@
             </div>
         </div>
 
-        <form action="<?= route('logout') ?>" method="POST">
-            <?= csrf_field() ?>
-            <button type="submit" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-rose-500/20 text-gray-300 hover:text-rose-400 text-xs font-semibold border border-white/10 transition-colors">
-                Se déconnecter
-            </button>
-        </form>
+        <div class="flex flex-wrap items-center gap-2.5">
+            <a href="<?= route('account.orders') ?>" class="px-4 py-2 rounded-full bg-white/5 hover:bg-sky-500/20 text-slate-200 hover:text-sky-300 text-xs font-semibold border border-white/10 transition-colors">
+                Mes Commandes
+            </a>
+            <a href="<?= route('wishlist') ?>" class="px-4 py-2 rounded-full bg-white/5 hover:bg-sky-500/20 text-slate-200 hover:text-sky-300 text-xs font-semibold border border-white/10 transition-colors">
+                Mes Favoris
+            </a>
+            <a href="<?= route('account.profile') ?>" class="px-4 py-2 rounded-full bg-white/5 hover:bg-sky-500/20 text-slate-200 hover:text-sky-300 text-xs font-semibold border border-white/10 transition-colors">
+                Mon Profil
+            </a>
+            <form action="<?= route('logout') ?>" method="POST">
+                <?= csrf_field() ?>
+                <button type="submit" class="px-5 py-2 rounded-full bg-white/5 hover:bg-rose-500/20 text-gray-300 hover:text-rose-400 text-xs font-semibold border border-white/10 transition-colors cursor-pointer">
+                    Se déconnecter
+                </button>
+            </form>
+        </div>
     </div>
 
     <!-- Quick Stats -->

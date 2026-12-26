@@ -89,7 +89,8 @@ final class App
             ->header('X-Frame-Options', 'SAMEORIGIN')
             ->header('Referrer-Policy', 'strict-origin-when-cross-origin')
             ->header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
-            ->header('Cross-Origin-Opener-Policy', 'same-origin');
+            ->header('Cross-Origin-Opener-Policy', 'same-origin')
+            ->header('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'");
         if ($request->isSecure()) {
             $response->header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }

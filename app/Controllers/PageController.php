@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\Database;
+use App\Core\FileUpload;
+use App\Core\RateLimiter;
 use App\Core\Request;
 use App\Core\Response;
 
@@ -20,6 +22,13 @@ class PageController extends Controller
 
     public function postContact(Request $request): Response
     {
+        $rateKey = 'contact:' . $request->ip();
+        if (RateLimiter::tooManyAttempts($rateKey, 5)) {
+            $seconds = RateLimiter::availableIn($rateKey);
+            return $this->json(['success' => false, 'message' => "Trop de messages envoyés. Réessayez dans {$seconds} secondes."], 429);
+        }
+        RateLimiter::hit($rateKey, 900);
+
         $validated = $this->validate($request, [
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:190',
@@ -49,6 +58,13 @@ class PageController extends Controller
 
     public function postCustom(Request $request): Response
     {
+        $rateKey = 'custom_req:' . $request->ip();
+        if (RateLimiter::tooManyAttempts($rateKey, 5)) {
+            $seconds = RateLimiter::availableIn($rateKey);
+            return $this->json(['success' => false, 'message' => "Trop de demandes envoyées. Réessayez dans {$seconds} secondes."], 429);
+        }
+        RateLimiter::hit($rateKey, 900);
+
         $validated = $this->validate($request, [
             'name' => 'required|string|max:100',
             'phone' => 'required|phone',
@@ -60,22 +76,15 @@ class PageController extends Controller
             'notes' => 'nullable|string'
         ]);
 
-        $file = $request->file('custom_image');
-        $imagePath = null;
-        if ($file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-            $allowedExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-            $ext = strtolower(pathinfo((string)$file['name'], PATHINFO_EXTENSION));
-            if (in_array($ext, $allowedExts, true) && ($file['size'] ?? 0) <= 15 * 1024 * 1024) {
-                $targetDir = dirname(__DIR__, 2) . '/public/uploads/custom';
-                if (!is_dir($targetDir)) {
-                    @mkdir($targetDir, 0755, true);
-                }
-                $filename = 'custom_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
-                if (move_uploaded_file($file['tmp_name'], $targetDir . '/' . $filename)) {
-                    $imagePath = 'uploads/custom/' . $filename;
-                }
-            }
-        }
+        // Secure MIME-verified upload (max 10 MB)
+        $imagePath = FileUpload::storeImage(
+            $request->file('custom_image'),
+            dirname(__DIR__, 2) . '/public/uploads/custom',
+            'uploads/custom',
+            'custom',
+            10485760,
+            'custom_image'
+        );
 
         Database::insert('custom_requests', [
             'name' => $validated['name'],

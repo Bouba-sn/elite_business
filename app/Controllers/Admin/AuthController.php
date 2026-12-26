@@ -45,8 +45,8 @@ class AuthController extends Controller
             "SELECT a.*, r.name as role_name, r.slug as role_slug
              FROM admins a
              JOIN roles r ON r.id = a.role_id
-             WHERE (a.email = :em OR (:em2 = 'mbayeboubacar195@gmail.com' AND a.email = 'admin@elitebusiness.sn')) AND a.is_active = 1 LIMIT 1",
-            ['em' => $validated['email'], 'em2' => $validated['email']]
+             WHERE LOWER(a.email) = LOWER(:em) AND a.is_active = 1 LIMIT 1",
+            ['em' => trim($validated['email'])]
         );
 
         if (!$admin || !password_verify($validated['password'], $admin['password'])) {

@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Controllers\Admin;
 
 use App\Controllers\Controller;
-use App\Core\Auth;
 use App\Core\Database;
+use App\Core\FileUpload;
 use App\Core\Request;
 use App\Core\Response;
+use App\Core\ValidationException;
+use App\Core\Validator;
 use App\Models\Product;
 
 class ProductController extends Controller
@@ -43,14 +45,14 @@ class ProductController extends Controller
 
     public function store(Request $request): Response
     {
-        // Auto-generate SKU if omitted
-        if (!$request->input('sku')) {
-            $name = (string) $request->input('name', 'PROD');
-            $prefix = strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $name), 0, 3)) ?: 'EB';
-            $_POST['sku'] = $prefix . '-' . rand(1000, 9999);
+        $payload = $request->all();
+        if (empty($payload['sku'])) {
+            $name = (string) ($payload['name'] ?? 'PROD');
+            $prefix = strtoupper(substr((string) preg_replace('/[^A-Za-z0-9]/', '', $name), 0, 3)) ?: 'EB';
+            $payload['sku'] = $prefix . '-' . random_int(1000, 9999);
         }
 
-        $validated = $this->validate($request, [
+        $v = Validator::make($payload, [
             'name' => 'required|string|max:255',
             'sku' => 'required|string|max:100|unique:products,sku',
             'category_id' => 'required|integer',
@@ -61,6 +63,10 @@ class ProductController extends Controller
             'short_description' => 'nullable|string',
             'description' => 'nullable|string',
         ]);
+        if ($v->fails()) {
+            throw new ValidationException($v->errors());
+        }
+        $validated = $v->validated();
 
         $slug = slugify($validated['name']);
         $i = 1;
@@ -75,25 +81,16 @@ class ProductController extends Controller
         $validated['is_promo'] = $request->input('is_promo') ? 1 : 0;
         $validated['min_stock'] = 2;
 
-        // Image upload handling
-        $file = $request->file('image');
-        $mainImage = 'products/sneakers-3d.png';
-
-        if ($file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-            $allowedExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-            $ext = strtolower(pathinfo((string)$file['name'], PATHINFO_EXTENSION));
-            if (in_array($ext, $allowedExts, true)) {
-                $targetDir = dirname(__DIR__, 3) . '/public/assets/images/products';
-                if (!is_dir($targetDir)) {
-                    @mkdir($targetDir, 0755, true);
-                }
-                $filename = 'prod_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $ext;
-                if (move_uploaded_file($file['tmp_name'], $targetDir . '/' . $filename)) {
-                    $mainImage = 'products/' . $filename;
-                }
-            }
-        }
-        $validated['main_image'] = $mainImage;
+        // Secure MIME-verified image upload (max 5 MB)
+        $uploadedPath = FileUpload::storeImage(
+            $request->file('image'),
+            dirname(__DIR__, 3) . '/public/assets/images/products',
+            'products',
+            'prod',
+            5242880,
+            'image'
+        );
+        $validated['main_image'] = $uploadedPath ?? 'products/sneakers-3d.png';
 
         $id = Product::create($validated);
 
@@ -152,21 +149,17 @@ class ProductController extends Controller
         $validated['is_featured'] = $request->input('is_featured') ? 1 : 0;
         $validated['is_promo'] = $request->input('is_promo') ? 1 : 0;
 
-        // Image upload handling
-        $file = $request->file('image');
-        if ($file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-            $allowedExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-            $ext = strtolower(pathinfo((string)$file['name'], PATHINFO_EXTENSION));
-            if (in_array($ext, $allowedExts, true)) {
-                $targetDir = dirname(__DIR__, 3) . '/public/assets/images/products';
-                if (!is_dir($targetDir)) {
-                    @mkdir($targetDir, 0755, true);
-                }
-                $filename = 'prod_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $ext;
-                if (move_uploaded_file($file['tmp_name'], $targetDir . '/' . $filename)) {
-                    $validated['main_image'] = 'products/' . $filename;
-                }
-            }
+        // Secure MIME-verified image upload (max 5 MB)
+        $uploadedPath = FileUpload::storeImage(
+            $request->file('image'),
+            dirname(__DIR__, 3) . '/public/assets/images/products',
+            'products',
+            'prod',
+            5242880,
+            'image'
+        );
+        if ($uploadedPath !== null) {
+            $validated['main_image'] = $uploadedPath;
         }
 
         Product::update($id, $validated);

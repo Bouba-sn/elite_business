@@ -55,17 +55,21 @@ class DebtController extends Controller
         $data = $this->validate($request, [
             'customer_name' => 'required|string|max:150',
             'customer_phone' => 'required|string|max:50',
-            'customer_address' => 'string|max:255',
+            'customer_address' => 'nullable|string|max:255',
             'description' => 'required|string',
-            'total_amount' => 'required|numeric',
-            'initial_payment' => 'numeric',
-            'payment_method' => 'string|max:50',
-            'due_date' => 'string',
-            'notes' => 'string'
+            'total_amount' => 'required|numeric|min:1',
+            'initial_payment' => 'nullable|numeric|min:0',
+            'payment_method' => 'nullable|in:wave,orange_money,cash,card,transfer',
+            'due_date' => 'nullable|date',
+            'notes' => 'nullable|string'
         ]);
 
         $totalAmount = (float) $data['total_amount'];
         $initialPayment = max(0.0, (float) ($data['initial_payment'] ?? 0));
+        if ($initialPayment > $totalAmount) {
+            $this->error("L'acompte initial ne peut pas dépasser le montant total de la créance.");
+            return $this->redirect(route('admin.debts.create'));
+        }
         $remaining = max(0.0, $totalAmount - $initialPayment);
         $status = $remaining <= 0.01 ? 'paid' : ($initialPayment > 0 ? 'partial' : 'unpaid');
         $debtNumber = Debt::generateDebtNumber();

@@ -98,11 +98,20 @@ class OrderController extends Controller
         $status = $request->str('status');
         $paymentStatus = $request->str('payment_status');
 
+        $allowedStatuses = ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'];
+        $allowedPaymentStatuses = ['pending', 'paid', 'failed', 'refunded'];
+
         $data = [];
-        if (!empty($status)) {
+        if ($status !== '') {
+            if (!in_array($status, $allowedStatuses, true)) {
+                return $this->json(['success' => false, 'message' => 'Statut de commande invalide.'], 422);
+            }
             $data['status'] = $status;
         }
-        if (!empty($paymentStatus)) {
+        if ($paymentStatus !== '') {
+            if (!in_array($paymentStatus, $allowedPaymentStatuses, true)) {
+                return $this->json(['success' => false, 'message' => 'Statut de paiement invalide.'], 422);
+            }
             $data['payment_status'] = $paymentStatus;
         }
 
@@ -209,8 +218,12 @@ class OrderController extends Controller
             if (!$product) {
                 continue;
             }
+            if ((int) $product['stock'] < $qty) {
+                $this->error("Stock insuffisant pour « {$product['name']} » (stock disponible : {$product['stock']}).");
+                return Response::redirect(route('admin.sales.create'));
+            }
 
-            $unitPrice = isset($item['unit_price']) && is_numeric($item['unit_price'])
+            $unitPrice = isset($item['unit_price']) && is_numeric($item['unit_price']) && (float) $item['unit_price'] >= 0
                 ? (float) $item['unit_price']
                 : (float) ($product['sale_price'] ?? $product['price']);
 

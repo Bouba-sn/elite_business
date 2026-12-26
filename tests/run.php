@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../app/bootstrap.php';
 
+use App\Core\Csrf;
 use App\Core\Database;
+use App\Core\FileUpload;
+use App\Core\ValidationException;
 use App\Models\Cart;
+use App\Models\Debt;
 use App\Models\Order;
 use App\Models\PasswordReset;
 use App\Models\Product;
@@ -86,6 +90,48 @@ assertTest(
     "Réinitialisation mot de passe réussie + invalidation usage unique",
     $consumedType === 'user' && $updatedWorks && $reuseBlocked
 );
+
+// 7. CSRF verification (valid vs forged)
+$csrfToken = Csrf::token();
+assertTest(
+    "Protection CSRF valide le jeton légitime et rejette un jeton falsifié",
+    Csrf::verify($csrfToken) === true && Csrf::verify(str_repeat('0', 64)) === false
+);
+
+// 8. Account & Wishlist views integrity
+$accountViews = ['index.php', 'orders.php', 'order_detail.php', 'profile.php', 'wishlist.php'];
+$allViewsExist = true;
+foreach ($accountViews as $vf) {
+    if (!is_file(BASE_PATH . '/app/Views/account/' . $vf)) {
+        $allViewsExist = false;
+    }
+}
+assertTest("Toutes les vues Espace Client et Favoris existent sur disque", $allViewsExist);
+
+// 9. FileUpload rejects forged non-image upload
+$uploadRejected = false;
+try {
+    FileUpload::storeImage(
+        ['name' => 'shell.jpg', 'tmp_name' => __FILE__, 'error' => UPLOAD_ERR_OK, 'size' => 128],
+        sys_get_temp_dir(),
+        'uploads/test',
+        'test'
+    );
+} catch (ValidationException) {
+    $uploadRejected = true;
+}
+assertTest("FileUpload rejette un fichier PHP déguisé en image .jpg", $uploadRejected);
+
+// 10. Debts stats & WhatsApp receipt URL
+$debtStats = Debt::stats();
+$sampleOrder = Database::fetch('SELECT id FROM orders ORDER BY id DESC LIMIT 1');
+$receiptOk = false;
+if ($sampleOrder) {
+    $fullOrder = Order::findWithItems((int) $sampleOrder['id']);
+    $waUrl = $fullOrder ? Order::whatsappReceiptUrl($fullOrder) : '';
+    $receiptOk = str_starts_with($waUrl, 'https://wa.me/') && str_contains(urldecode($waUrl), 'Merci pour votre confiance');
+}
+assertTest("Module Créances (stats) et génération du reçu WhatsApp opérationnels", isset($debtStats['recovery_rate']) && $receiptOk);
 
 echo "\n=========================================\n";
 echo "RÉSULTAT : {$passed}/{$total} tests validés avec succès !\n";

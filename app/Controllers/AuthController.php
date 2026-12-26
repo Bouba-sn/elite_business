@@ -91,6 +91,16 @@ class AuthController extends Controller
 
     public function register(Request $request): Response
     {
+        $rateKey = 'register:' . $request->ip();
+        if (RateLimiter::tooManyAttempts($rateKey, 5)) {
+            $seconds = RateLimiter::availableIn($rateKey);
+            return $this->json([
+                'success' => false,
+                'message' => "Trop de créations de compte récentes. Réessayez dans {$seconds} secondes."
+            ], 429);
+        }
+        RateLimiter::hit($rateKey, 900);
+
         $validated = $this->validate($request, [
             'firstname' => 'required|string|max:50',
             'lastname' => 'required|string|max:50',
