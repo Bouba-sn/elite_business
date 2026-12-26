@@ -6,13 +6,16 @@ if (!empty($product['sale_price']) && $product['price'] > 0) {
 }
 ?>
 <div class="scene-3d-wrapper h-full">
-    <div class="card-3d glass-panel rounded-3xl overflow-hidden flex flex-col justify-between h-full hover:border-sky-400/50 transition-all duration-300 group shadow-xl relative">
+    <div class="card-3d glass-panel rounded-3xl overflow-hidden flex flex-col justify-between h-full border border-sky-400/15 hover:border-sky-400/60 hover:shadow-[0_18px_44px_rgba(14,165,233,0.22)] transition-all duration-300 group shadow-xl relative">
+        <!-- Filet lumineux spéculaire en haut de carte -->
+        <div class="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/55 to-transparent pointer-events-none z-20"></div>
         <div class="card-3d-sheen"></div>
 
         <!-- 3D Studio Stage Image Box (Seamless Volumetric Royal-Blue Dome + Grounded Contact Shadow) -->
         <div class="studio-card-stage relative overflow-hidden aspect-square flex items-center justify-center px-3 pt-7 pb-4">
-            <!-- Soft Royal-Blue Rim Light Dome -->
-            <div class="absolute inset-x-5 top-5 bottom-8 rounded-full bg-[#1d7afc]/18 blur-2xl pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-75"></div>
+            <!-- Soft Royal-Blue & Cyan Rim Light Dome -->
+            <div class="absolute inset-x-4 top-4 bottom-8 rounded-full bg-[#2490ff]/24 blur-2xl pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-85"></div>
+            <div class="absolute inset-x-12 top-10 bottom-14 rounded-full bg-sky-300/15 blur-xl pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-65"></div>
             <!-- Studio Pedestal Reflection & Grounded Elliptical Contact Shadow -->
             <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 w-[66%] h-4 rounded-full studio-contact-shadow blur-[4px] pointer-events-none transition-transform duration-300 group-hover:scale-90"></div>
             <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-[72%] h-5 rounded-full pedestal-glow blur-md opacity-70 pointer-events-none"></div>

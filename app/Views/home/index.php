@@ -50,9 +50,10 @@ $firstShow = $showcaseItems[0] ?? [
      HERO PRINCIPAL — REPRODUCTION FIDÈLE DU DESIGN ÉLITE BUSINESS 3.0
      ========================================================================= -->
 <section class="mockup-hero-bg relative overflow-hidden min-h-[620px] lg:min-h-[min(calc(100vh-78px),860px)] flex flex-col justify-between pt-10 pb-10 lg:pt-14 lg:pb-12">
-    <!-- Faisceaux lumineux bleus diagonaux en arrière-plan -->
-    <div class="mockup-beam absolute -top-24 right-[14%] w-[440px] h-[680px] pointer-events-none"></div>
-    <div class="mockup-beam absolute top-1/4 left-[-8%] w-[360px] h-[520px] opacity-40 pointer-events-none"></div>
+    <!-- Faisceaux lumineux bleus diagonaux & poussière d'étoiles en arrière-plan -->
+    <div class="hero-sparkles absolute inset-0 pointer-events-none"></div>
+    <div class="mockup-beam absolute -top-24 right-[14%] w-[480px] h-[720px] pointer-events-none"></div>
+    <div class="mockup-beam absolute top-1/4 left-[-8%] w-[380px] h-[540px] opacity-50 pointer-events-none"></div>
 
     <!-- Contenu principal 2 colonnes -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex items-center relative z-10 py-6 lg:py-8">
@@ -62,14 +63,14 @@ $firstShow = $showcaseItems[0] ?? [
             <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
                 <!-- Titre principal -->
                 <h1 class="text-5xl sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] font-black tracking-[-0.03em] leading-[1.03]">
-                    <span class="block text-white">TECH &amp; STYLE</span>
-                    <span class="block text-[#38a8ff]">au même endroit</span>
+                    <span class="block text-white drop-shadow-[0_4px_24px_rgba(255,255,255,0.18)]">TECH &amp; STYLE</span>
+                    <span class="block bg-gradient-to-r from-[#7dd3fc] via-[#38a8ff] to-[#60a5fa] bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(56,168,255,0.42)]">au même endroit</span>
                 </h1>
 
                 <!-- 2 Boutons Pilules exacts -->
                 <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
                     <a href="<?= route('shop') ?>"
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#1e82ff] to-[#1356e8] hover:from-[#3391ff] hover:to-[#1e66f5] text-white font-bold text-sm shadow-[0_10px_30px_rgba(29,122,252,0.48)] hover:scale-105 transition-all">
+                       class="cta-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#2490ff] via-[#1e78ff] to-[#1356e8] hover:from-[#3ba1ff] hover:to-[#1e66f5] text-white font-bold text-sm shadow-[0_12px_34px_rgba(30,130,255,0.58),0_0_24px_rgba(56,189,248,0.28)] hover:scale-105 transition-all">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                         <span>Découvrir la boutique</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -86,8 +87,9 @@ $firstShow = $showcaseItems[0] ?? [
             <!-- COLONNE DROITE : SCÈNE PODIUM 3D UNIFIÉE STUDIO & HOTSPOTS INTERACTIFS -->
             <div class="lg:col-span-7 flex items-center justify-center relative pt-4 lg:pt-6">
                 <div id="hero-podium-parallax" class="relative w-full max-w-[780px] mx-auto transition-transform duration-300 ease-out">
-                    <!-- Halo bleu atmosphérique fusionné -->
-                    <div class="absolute inset-x-8 top-4 bottom-8 rounded-full bg-[#1a73ff]/35 blur-[85px] pointer-events-none"></div>
+                    <!-- Double halo bleu & cyan atmosphérique lumineux derrière le podium -->
+                    <div class="absolute inset-x-6 top-2 bottom-6 rounded-full bg-[#1e82ff]/45 blur-[90px] pointer-events-none"></div>
+                    <div class="absolute inset-x-20 top-10 bottom-12 rounded-full bg-sky-300/25 blur-[60px] pointer-events-none"></div>
 
                     <!-- Rendu Studio 3D unifié 100% détouré sans fond (éclairage, reflets & ombres de contact cohérents) -->
                     <img src="<?= asset('images/hero-podium-3d.png') ?>"
@@ -151,7 +153,7 @@ $firstShow = $showcaseItems[0] ?? [
 
     <!-- BARRE DE RÉASSURANCE EN VERRE ARRONDI (EXACTEMENT COMME LE BAS DU MOCKUP) -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 mt-6 lg:mt-4">
-        <div class="rounded-[1.75rem] bg-[#061860]/55 border border-sky-400/25 backdrop-blur-xl px-6 py-5 shadow-[0_14px_40px_rgba(2,8,38,0.45)]">
+        <div class="rounded-[1.75rem] bg-[#071c6e]/60 border border-sky-300/35 backdrop-blur-xl px-6 py-5 shadow-[0_14px_44px_rgba(2,8,38,0.5),inset_0_1px_0_rgba(186,230,253,0.28)]">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-center">
                 <!-- 1. Livraison rapide -->
                 <div class="flex items-center gap-3.5 lg:justify-center">
@@ -201,15 +203,20 @@ $firstShow = $showcaseItems[0] ?? [
     </div>
 </section>
 
+<div class="section-glow-divider"></div>
 <!-- =========================================================================
      STUDIO SHOWROOM 3D INTERACTIF (DÔME ROYAL COBALT & PODIUM LUMINEUX)
      ========================================================================= -->
 <section id="light-studio-showroom"
          data-items="<?= e(json_encode($showcaseItems, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>"
-         class="elite-studio-dome relative overflow-hidden py-16 lg:py-20 text-white border-t border-sky-400/15">
+         class="elite-studio-dome relative overflow-hidden py-16 lg:py-20 text-white">
+
+    <!-- Faisceau projecteur studio descendant & particules subtiles -->
+    <div class="studio-spotlight-cone absolute inset-x-0 top-0 h-[440px] pointer-events-none"></div>
+    <div class="hero-sparkles absolute inset-0 opacity-45 pointer-events-none"></div>
 
     <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-        <span id="studio-bg-word" class="text-[20vw] lg:text-[14rem] font-black tracking-[-0.06em] text-sky-300/[0.06] leading-none whitespace-nowrap">
+        <span id="studio-bg-word" class="text-[20vw] lg:text-[14rem] font-black tracking-[-0.06em] text-sky-300/[0.08] leading-none whitespace-nowrap">
             <?= e($firstShow['shortWord']) ?>
         </span>
     </div>
@@ -227,12 +234,13 @@ $firstShow = $showcaseItems[0] ?? [
             </button>
 
             <div class="flex-1 flex flex-col items-center justify-center px-4 relative">
-                <!-- Halo lumineux studio derrière l'objet -->
-                <div class="absolute w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[#1d7afc]/25 blur-[80px] pointer-events-none"></div>
+                <!-- Double halo lumineux studio derrière l'objet -->
+                <div class="absolute w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full bg-[#1e82ff]/35 blur-[85px] pointer-events-none"></div>
+                <div class="absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-sky-300/20 blur-[55px] pointer-events-none"></div>
                 <img id="studio-main-img"
                      src="<?= $firstShow['image'] ?>"
                      alt="<?= e($firstShow['name']) ?>"
-                     class="studio-floating-3d relative z-10 w-72 h-72 sm:w-80 sm:h-80 lg:w-[23rem] lg:h-[23rem] object-contain select-none">
+                     class="studio-floating-3d animate-float-3d relative z-10 w-72 h-72 sm:w-80 sm:h-80 lg:w-[23rem] lg:h-[23rem] object-contain select-none">
                 <!-- Halo au sol & ombre de contact réaliste -->
                 <div class="relative -mt-4 flex flex-col items-center pointer-events-none">
                     <div class="w-56 sm:w-72 h-6 rounded-full studio-ground-shadow blur-[5px] relative z-10"></div>
@@ -277,11 +285,14 @@ $firstShow = $showcaseItems[0] ?? [
     </div>
 </section>
 
+<div class="section-glow-divider"></div>
 <!-- =========================================================================
      NOUVEAUTÉS & ARTICLES 3D SANS FOND
      ========================================================================= -->
-<section id="nouveautes" class="py-14 bg-[#030926] border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="nouveautes" class="relative overflow-hidden py-16 bg-[#030926]">
+    <div class="absolute -top-24 right-[8%] w-[460px] h-[460px] rounded-full bg-[#1e78ff]/15 blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-[-6%] w-[420px] h-[420px] rounded-full bg-sky-400/10 blur-[120px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="flex items-end justify-between mb-10 gap-4">
             <div>
                 <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Sélection Phare</span>
@@ -303,8 +314,10 @@ $firstShow = $showcaseItems[0] ?? [
      PROMOTIONS DU MOMENT
      ========================================================================= -->
 <?php if (!empty($promoProducts)): ?>
-<section id="promotions" class="py-16 bg-[#030926] border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="section-glow-divider"></div>
+<section id="promotions" class="relative overflow-hidden py-16 bg-[#030926]">
+    <div class="absolute top-10 left-[12%] w-[440px] h-[440px] rounded-full bg-[#1d7afc]/16 blur-[120px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="flex items-end justify-between mb-10 gap-4">
             <div>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 text-[11px] font-bold uppercase tracking-wider">
@@ -329,7 +342,9 @@ $firstShow = $showcaseItems[0] ?? [
      ========================================================================= -->
 <section class="py-14 bg-[#030926]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mockup-hero-bg relative rounded-[2rem] overflow-hidden p-8 sm:p-12 border border-sky-400/30 shadow-2xl">
+        <div class="mockup-hero-bg relative rounded-[2rem] overflow-hidden p-8 sm:p-12 border border-sky-300/40 shadow-[0_20px_60px_rgba(14,116,255,0.28)]">
+            <div class="mockup-beam absolute -top-24 right-[10%] w-[360px] h-[520px] opacity-60 pointer-events-none"></div>
+            <div class="hero-sparkles absolute inset-0 opacity-50 pointer-events-none"></div>
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-8 space-y-4">
                     <div class="flex items-center gap-3">
