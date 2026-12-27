@@ -52,6 +52,11 @@ final class Request
             }
         }
         $path = '/' . trim(rawurldecode($path), '/');
+        if ($path === '/index.php') {
+            $path = '/';
+        } elseif (str_starts_with($path, '/index.php/')) {
+            $path = substr($path, 10) ?: '/';
+        }
         return $path;
     }
 
