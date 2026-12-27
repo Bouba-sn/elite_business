@@ -6,6 +6,12 @@
   body {
     @apply bg-[#04091a] text-slate-200 font-sans antialiased selection:bg-sky-500 selection:text-white;
   }
+
+  /* Avoid duplicate eye icon on Microsoft Edge */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
 }
 
 /* Custom sleek blue scrollbar */
