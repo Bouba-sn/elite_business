@@ -3,7 +3,14 @@
 declare(strict_types=1);
 
 /**
- * Root Front Controller Bridge (for shared hosting like InfinityFree where
- * the webroot is htdocs/ and cannot be pointed directly to /public).
+ * Root Front Controller (works directly in InfinityFree htdocs/ even without public/index.php).
  */
-require __DIR__ . '/public/index.php';
+require_once __DIR__ . '/app/bootstrap.php';
+
+use App\Core\App;
+use App\Core\Request;
+
+$app = new App();
+$request = Request::capture();
+$response = $app->handle($request);
+$response->send();

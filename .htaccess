@@ -6,8 +6,11 @@ RewriteEngine On
 RewriteRule ^\.env - [F,L]
 RewriteRule ^(app|config|database|lang|resources|routes|storage|tests|vendor)/ - [F,L]
 
-# Servir assets/ et uploads/ depuis public/
+# Servir assets/ et uploads/ depuis public/ s'ils ne sont pas deja a la racine
+RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^uploads/(.*)$ public/uploads/$1 [L]
 
 # Router toutes les pages vers index.php
