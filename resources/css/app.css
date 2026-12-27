@@ -71,54 +71,16 @@
    ========================================================= */
 .mockup-hero-bg {
   background:
-    radial-gradient(840px circle at 72% 46%, rgba(34, 128, 255, 0.85) 0%, rgba(16, 60, 178, 0.58) 40%, transparent 74%),
-    radial-gradient(560px circle at 88% 18%, rgba(56, 189, 248, 0.36) 0%, transparent 60%),
-    radial-gradient(600px circle at 14% 82%, rgba(20, 78, 216, 0.44) 0%, transparent 64%),
-    radial-gradient(420px circle at 24% 28%, rgba(56, 189, 248, 0.16) 0%, transparent 65%),
-    linear-gradient(125deg, #02092c 0%, #041856 44%, #092b92 78%, #031144 100%);
+    radial-gradient(780px circle at 70% 48%, rgba(22, 92, 232, 0.72) 0%, rgba(12, 39, 130, 0.55) 42%, transparent 74%),
+    radial-gradient(540px circle at 88% 22%, rgba(30, 110, 245, 0.28) 0%, transparent 62%),
+    radial-gradient(580px circle at 12% 85%, rgba(10, 44, 160, 0.38) 0%, transparent 64%),
+    linear-gradient(125deg, #020826 0%, #031344 45%, #07227a 78%, #030e3b 100%);
 }
 
 .mockup-beam {
-  background: linear-gradient(135deg, rgba(125, 211, 252, 0.32) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 80%);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(37, 99, 235, 0.08) 50%, transparent 80%);
   transform: rotate(-22deg);
-  filter: blur(42px);
-}
-
-.hero-sparkles {
-  background-image:
-    radial-gradient(2px 2px at 14% 22%, rgba(186, 230, 253, 0.7), transparent),
-    radial-gradient(2px 2px at 32% 68%, rgba(125, 211, 252, 0.55), transparent),
-    radial-gradient(2.5px 2.5px at 56% 18%, rgba(224, 242, 254, 0.8), transparent),
-    radial-gradient(2px 2px at 78% 28%, rgba(125, 211, 252, 0.75), transparent),
-    radial-gradient(2.5px 2.5px at 88% 62%, rgba(186, 230, 253, 0.65), transparent),
-    radial-gradient(1.5px 1.5px at 44% 82%, rgba(125, 211, 252, 0.5), transparent),
-    radial-gradient(2px 2px at 66% 76%, rgba(224, 242, 254, 0.65), transparent);
-  opacity: 0.75;
-}
-
-.section-glow-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.12) 20%, rgba(125, 211, 252, 0.5) 50%, rgba(56, 189, 248, 0.12) 80%, transparent 100%);
-}
-
-.cta-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.cta-shine::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 65%;
-  height: 100%;
-  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
-  transition: left 0.65s ease;
-}
-
-.cta-shine:hover::after {
-  left: 135%;
+  filter: blur(44px);
 }
 
 .hero-podium-blend {
@@ -164,20 +126,15 @@
 /* Deep Royal Cobalt 3D Showroom Dome — Harmonized with Hero Podium & Zero-Fringe 3D Assets */
 .elite-studio-dome {
   background:
-    radial-gradient(780px circle at 50% 38%, rgba(38, 138, 255, 0.44) 0%, rgba(15, 56, 168, 0.32) 42%, transparent 72%),
-    radial-gradient(520px circle at 50% 68%, rgba(56, 189, 248, 0.24) 0%, transparent 62%),
-    linear-gradient(180deg, #030b30 0%, #061c60 48%, #030a2b 100%);
-}
-
-.studio-spotlight-cone {
-  background: conic-gradient(from 180deg at 50% 0%, transparent 142deg, rgba(125, 211, 252, 0.18) 172deg, rgba(186, 230, 253, 0.26) 180deg, rgba(125, 211, 252, 0.18) 188deg, transparent 218deg);
-  filter: blur(18px);
+    radial-gradient(740px circle at 50% 42%, rgba(26, 108, 255, 0.34) 0%, rgba(11, 38, 130, 0.28) 42%, transparent 72%),
+    radial-gradient(520px circle at 50% 72%, rgba(56, 189, 248, 0.16) 0%, transparent 64%),
+    linear-gradient(180deg, #030926 0%, #051447 48%, #030a2b 100%);
 }
 
 .studio-pedestal-ring {
   background:
-    radial-gradient(ellipse at center, rgba(125, 211, 252, 0.48) 0%, rgba(37, 99, 235, 0.28) 40%, rgba(2, 8, 32, 0.8) 70%, transparent 80%);
-  box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.5), 0 0 36px rgba(56, 189, 248, 0.28), 0 18px 42px rgba(2, 6, 23, 0.78);
+    radial-gradient(ellipse at center, rgba(56, 189, 248, 0.34) 0%, rgba(29, 78, 216, 0.22) 38%, rgba(2, 8, 32, 0.85) 68%, transparent 78%);
+  box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.35), 0 18px 42px rgba(2, 6, 23, 0.78);
 }
 
 .studio-floating-3d {
@@ -265,7 +222,7 @@
 
 .studio-card-stage {
   background:
-    radial-gradient(circle at 50% 42%, rgba(56, 168, 255, 0.32) 0%, rgba(18, 56, 152, 0.40) 46%, rgba(5, 14, 42, 0.94) 100%);
+    radial-gradient(circle at 50% 44%, rgba(30, 118, 255, 0.22) 0%, rgba(12, 34, 96, 0.36) 48%, rgba(5, 13, 38, 0.92) 100%);
 }
 
 .studio-contact-shadow {

@@ -38,13 +38,45 @@ if (!function_exists('e')) {
     }
 }
 
+if (!function_exists('is_https_request')) {
+    function is_https_request(): bool
+    {
+        if (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') {
+            return true;
+        }
+        if (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https') {
+            return true;
+        }
+        if (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '')) === 'on') {
+            return true;
+        }
+        if (str_contains((string) ($_SERVER['HTTP_CF_VISITOR'] ?? ''), '"https"')) {
+            return true;
+        }
+        return false;
+    }
+}
+
 if (!function_exists('url')) {
     function url(string $path = '', array $query = []): string
     {
         if (isset($_SERVER['HTTP_HOST'])) {
-            $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+            $scheme = is_https_request() ? 'https' : 'http';
             $host = $_SERVER['HTTP_HOST'];
             $scriptDir = trim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+            $reqPath = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+
+            // When root .htaccess rewrites / -> public/index.php (e.g. InfinityFree htdocs/),
+            // strip the internal /public suffix unless the browser actually requested /public/...
+            if ($scriptDir === 'public' && !str_starts_with($reqPath, '/public/')) {
+                $scriptDir = '';
+            } elseif (str_ends_with($scriptDir, '/public')) {
+                $withoutPublic = substr($scriptDir, 0, -7);
+                if (!str_starts_with($reqPath, '/' . $scriptDir . '/')) {
+                    $scriptDir = $withoutPublic;
+                }
+            }
+
             $base = $scheme . '://' . $host . ($scriptDir !== '' ? '/' . $scriptDir : '');
         } else {
             $base = rtrim((string) config('app.url', 'http://localhost:8000'), '/');

@@ -8,6 +8,7 @@
 !/storage/logs/.gitkeep
 /storage/cache/*
 !/storage/cache/.gitkeep
+/database/infinityfree_deploy.sql
 /public/uploads/*
 !/public/uploads/.gitkeep
 !/public/uploads/.htaccess

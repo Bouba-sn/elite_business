@@ -1,4 +1,17 @@
+# ==============================================================================
+# ÉLITE BUSINESS — .htaccess RACINE (Compatible InfinityFree htdocs & Laragon)
+# ==============================================================================
+DirectoryIndex public/index.php
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # 1. Bloquer l'accès public aux fichiers cachés (.env, .git, .htaccess) et dossiers internes
+    RewriteRule ^\. - [F,L]
+    RewriteRule ^(app|config|database|lang|resources|routes|storage|tests|vendor|node_modules)(/|$) - [F,L]
+    RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|tailwind\.config\.js|README\.md)$ - [F,L]
+
+    # 2. Ne pas boucler si déjà dans /public/
+    RewriteCond %{REQUEST_URI} !^/public/ [NC]
     RewriteRule ^(.*)$ public/$1 [QSA,L]
 </IfModule>

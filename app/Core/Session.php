@@ -22,10 +22,14 @@ final class Session
             ini_set('session.use_only_cookies', '1');
             ini_set('session.gc_maxlifetime', (string) ((int) config('session.lifetime', 120) * 60));
             session_name((string) config('session.cookie', 'eb_session'));
+            $isHttps = function_exists('is_https_request')
+                ? is_https_request()
+                : ((!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
+                    || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
             session_set_cookie_params([
                 'lifetime' => 0,
                 'path' => '/',
-                'secure' => (bool) config('session.secure', false),
+                'secure' => (bool) config('session.secure', false) && $isHttps,
                 'httponly' => true,
                 'samesite' => 'Lax',
             ]);

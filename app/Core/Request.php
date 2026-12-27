@@ -188,8 +188,10 @@ final class Request
 
     public function isSecure(): bool
     {
-        return (!empty($this->server['HTTPS']) && $this->server['HTTPS'] !== 'off')
-            || ($this->server['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+        return (!empty($this->server['HTTPS']) && strtolower((string) $this->server['HTTPS']) !== 'off')
+            || strtolower((string) ($this->server['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https'
+            || strtolower((string) ($this->server['HTTP_X_FORWARDED_SSL'] ?? '')) === 'on'
+            || str_contains((string) ($this->server['HTTP_CF_VISITOR'] ?? ''), '"https"');
     }
 
     public function fullUrl(): string

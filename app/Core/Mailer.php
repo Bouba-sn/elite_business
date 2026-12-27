@@ -46,11 +46,11 @@ final class Mailer
     private function connect(array $cfg): void
     {
         $host = $cfg['encryption'] === 'ssl' ? 'ssl://' . $cfg['host'] : $cfg['host'];
-        $socket = @stream_socket_client($host . ':' . $cfg['port'], $errno, $errstr, 8);
+        $socket = @stream_socket_client($host . ':' . $cfg['port'], $errno, $errstr, 4);
         if (!$socket) {
             throw new \RuntimeException("Connexion SMTP impossible: $errstr ($errno)");
         }
-        stream_set_timeout($socket, 8);
+        stream_set_timeout($socket, 4);
         $this->socket = $socket;
         $this->expect([220]);
         $domain = parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'localhost';
@@ -120,8 +120,12 @@ final class Mailer
 
     private function logMail(string $to, string $subject, string $html, string $reason): void
     {
+        $logDir = BASE_PATH . '/storage/logs';
+        if (!is_dir($logDir)) {
+            @mkdir($logDir, 0775, true);
+        }
         @file_put_contents(
-            BASE_PATH . '/storage/logs/mail.log',
+            $logDir . '/mail.log',
             sprintf("[%s] (%s) To: %s | Subject: %s\n%s\n\n", date('Y-m-d H:i:s'), $reason, $to, $subject, strip_tags($html)),
             FILE_APPEND | LOCK_EX
         );
