@@ -1,17 +1,26 @@
 # ==============================================================================
-# ÉLITE BUSINESS — .htaccess RACINE (Compatible InfinityFree htdocs & Laragon)
+# ÉLITE BUSINESS — .htaccess RACINE (100% Compatible InfinityFree htdocs & Laragon)
 # ==============================================================================
-DirectoryIndex public/index.php
+DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # 1. Bloquer l'accès public aux fichiers cachés (.env, .git, .htaccess) et dossiers internes
+    # 1. Bloquer l'accès public aux fichiers sensibles (.env, .git, etc.) et dossiers internes
     RewriteRule ^\. - [F,L]
     RewriteRule ^(app|config|database|lang|resources|routes|storage|tests|vendor|node_modules)(/|$) - [F,L]
     RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|tailwind\.config\.js|README\.md)$ - [F,L]
 
-    # 2. Ne pas boucler si déjà dans /public/
-    RewriteCond %{REQUEST_URI} !^/public/ [NC]
-    RewriteRule ^(.*)$ public/$1 [QSA,L]
+    # 2. Servir directement les fichiers statiques depuis public/ (CSS, JS, images, uploads)
+    RewriteRule ^(assets|uploads)/(.*)$ public/$1/$2 [L]
+    RewriteRule ^(favicon\.ico|robots\.txt)$ public/$1 [L]
+
+    # 3. Transmettre l'en-tête Authorization si présent
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # 4. Router toutes les autres requêtes vers index.php (sauf fichiers existants)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
 </IfModule>
