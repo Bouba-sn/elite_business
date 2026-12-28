@@ -10,20 +10,12 @@ $podiumSlugMap = [
 ];
 
 $showcaseSource = !empty($featuredProducts) ? $featuredProducts : $popularProducts;
-// Sort ascending by ID so Swatch 1 = Sneakers, 2 = Barista, 3 = Sac Business, 4 = MacBook Pro, 5 = Audio ANC
 usort($showcaseSource, static fn(array $a, array $b): int => ((int) $a['id']) <=> ((int) $b['id']));
 
-$shortWords = ['SNEAKERS', 'BARISTA', 'BUSINESS', 'MACBOOK', 'AUDIO ANC'];
-$swatchColors = [
-    ['bg' => 'linear-gradient(135deg, #f8fafc 0%, #38bdf8 100%)', 'label' => 'Sneakers'],
-    ['bg' => 'linear-gradient(135deg, #94a3b8 0%, #1e293b 100%)', 'label' => 'Maison Café'],
-    ['bg' => 'linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%)', 'label' => 'Sac Business'],
-    ['bg' => 'linear-gradient(135deg, #e2e8f0 0%, #64748b 100%)', 'label' => 'MacBook Pro'],
-    ['bg' => 'linear-gradient(135deg, #475569 0%, #0f172a 100%)', 'label' => 'Audio ANC'],
-];
-
 $showcaseItems = [];
-foreach (array_slice($showcaseSource, 0, 5) as $idx => $sp) {
+foreach (array_slice($showcaseSource, 0, 8) as $sp) {
+    $catRaw = trim((string) ($sp['category_name'] ?? 'Élite'));
+    $firstWord = preg_split('/[\s&]+/u', $catRaw)[0] ?? 'ÉLITE';
     $showcaseItems[] = [
         'id' => (int) $sp['id'],
         'name' => $sp['name'],
@@ -31,18 +23,17 @@ foreach (array_slice($showcaseSource, 0, 5) as $idx => $sp) {
         'price' => format_price($sp['sale_price'] ?? $sp['price']),
         'image' => asset('images/' . ($sp['main_image'] ?? 'products/sneakers-3d.png')),
         'url' => route('product.show', ['slug' => $sp['slug']]),
-        'shortWord' => $shortWords[$idx] ?? 'ÉLITE',
-        'swatch' => $swatchColors[$idx] ?? $swatchColors[0],
+        'shortWord' => mb_strtoupper($firstWord, 'UTF-8'),
     ];
 }
 $firstShow = $showcaseItems[0] ?? [
     'id' => 1,
-    'name' => 'Sneakers Élite Aero 3D',
-    'category' => 'Mode & Sneakers',
-    'price' => '55 000 FCFA',
+    'name' => 'Élite Business',
+    'category' => 'Élite Business',
+    'price' => '0 FCFA',
     'image' => asset('images/products/sneakers-3d.png'),
     'url' => route('shop'),
-    'shortWord' => 'SNEAKERS',
+    'shortWord' => 'ÉLITE',
 ];
 ?>
 
@@ -295,19 +286,6 @@ $firstShow = $showcaseItems[0] ?? [
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>
             </button>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-8 mt-5">
-            <?php foreach ($showcaseItems as $idx => $si): ?>
-                <button type="button" class="studio-swatch-btn flex flex-col items-center gap-2 cursor-pointer group">
-                    <span
-                        class="swatch-ring w-9 h-9 rounded-full shadow-lg border border-white/20 transition-all <?= $idx === 0 ? 'ring-2 ring-[#38a8ff] ring-offset-2 ring-offset-[#041038] scale-110' : 'opacity-75 group-hover:opacity-100' ?>"
-                        style="background: <?= $si['swatch']['bg'] ?>"></span>
-                    <span class="swatch-label text-[11px] <?= $idx === 0 ? 'text-white font-bold' : 'text-blue-200/70' ?>">
-                        <?= e($si['swatch']['label']) ?>
-                    </span>
-                </button>
-            <?php endforeach; ?>
         </div>
 
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
