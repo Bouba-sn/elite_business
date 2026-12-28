@@ -56,16 +56,52 @@
                 </div>
             </div>
 
-            <?php if (!empty($product['images'])): ?>
-                <div class="flex gap-3 overflow-x-auto pb-2">
-                    <?php foreach ($product['images'] as $img): ?>
+            <?php
+            $galleryImages = [];
+            $seenPaths = [];
+            if (!empty($product['main_image'])) {
+                $galleryImages[] = ['path' => $product['main_image'], 'alt_text' => $product['name']];
+                $seenPaths[$product['main_image']] = true;
+            }
+            foreach ($product['images'] ?? [] as $img) {
+                $p = (string) ($img['path'] ?? '');
+                if ($p !== '' && !isset($seenPaths[$p])) {
+                    $galleryImages[] = $img;
+                    $seenPaths[$p] = true;
+                }
+            }
+            ?>
+            <?php if (count($galleryImages) > 1): ?>
+                <div class="flex gap-3 overflow-x-auto pb-2" id="product-thumbs">
+                    <?php foreach ($galleryImages as $idx => $img): ?>
+                        <?php $thumbUrl = asset('images/' . $img['path']); ?>
                         <button type="button"
-                                onclick="document.getElementById('main-product-img').src = '<?= asset('images/' . $img['path']) ?>'"
-                                class="w-16 h-16 rounded-xl bg-[#0d1527] border border-white/10 hover:border-sky-400 p-1 flex items-center justify-center shrink-0 transition-colors cursor-pointer">
-                            <img src="<?= asset('images/' . $img['path']) ?>" alt="miniature" class="max-h-full max-w-full object-contain rounded-lg">
+                                data-thumb-url="<?= e($thumbUrl) ?>"
+                                class="product-thumb-btn w-20 h-20 rounded-2xl bg-[#0d1527] border p-1.5 flex items-center justify-center shrink-0 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-400 <?= $idx === 0 ? 'border-sky-400 ring-2 ring-sky-400/35' : 'border-white/10 hover:border-sky-400/60 opacity-75 hover:opacity-100' ?>">
+                            <img src="<?= $thumbUrl ?>" alt="<?= e($img['alt_text'] ?? $product['name']) ?>" class="max-h-full max-w-full object-contain rounded-lg">
                         </button>
                     <?php endforeach; ?>
                 </div>
+                <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const mainImg = document.getElementById('main-product-img');
+                    const stage3d = document.getElementById('product-3d-stage');
+                    const thumbs = document.querySelectorAll('.product-thumb-btn');
+                    thumbs.forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const url = btn.dataset.thumbUrl;
+                            if (mainImg && url) mainImg.src = url;
+                            if (stage3d && url) stage3d.dataset.image = url;
+                            thumbs.forEach((b) => {
+                                b.classList.remove('border-sky-400', 'ring-2', 'ring-sky-400/35');
+                                b.classList.add('border-white/10', 'opacity-75');
+                            });
+                            btn.classList.add('border-sky-400', 'ring-2', 'ring-sky-400/35');
+                            btn.classList.remove('border-white/10', 'opacity-75');
+                        });
+                    });
+                });
+                </script>
             <?php endif; ?>
         </div>
 

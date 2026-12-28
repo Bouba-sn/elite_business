@@ -143,24 +143,38 @@
             <!-- Colonne Latérale (1 colonne) : Image, Visibilité, Enregistrement -->
             <div class="space-y-6">
                 
-                <!-- Carte Image du Produit -->
-                <div class="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
-                    <h2 class="text-base font-bold text-white border-b border-white/10 pb-3">
-                        Image du Produit
-                    </h2>
-
-                    <!-- Image Preview -->
-                    <div class="w-full h-48 rounded-2xl bg-[#12141c] border border-dashed border-white/20 flex flex-col items-center justify-center overflow-hidden relative group" id="preview-container">
-                        <img id="image-preview" src="<?= asset('images/products/sneakers-3d.png') ?>" alt="Prévisualisation" class="w-full h-full object-contain p-2">
+                <!-- Carte Photos du Produit (jusqu'à 2 photos) -->
+                <div class="glass-panel p-6 rounded-3xl border border-white/10 space-y-5">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h2 class="text-base font-bold text-white">Photos du Produit</h2>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">Jusqu'à 2</span>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">
-                            Choisir une image (JPG, PNG, WebP)
+                    <!-- Photo 1 (Principale) -->
+                    <div class="space-y-2.5">
+                        <label class="block text-xs font-semibold text-gray-300" for="product-image-file">
+                            Photo 1 — Principale (JPG, PNG, WebP)
                         </label>
+                        <div class="w-full h-40 rounded-2xl bg-[#12141c] border border-dashed border-white/20 flex flex-col items-center justify-center overflow-hidden relative group" id="preview-container">
+                            <img id="image-preview" src="<?= asset('images/products/sneakers-3d.png') ?>" alt="Prévisualisation Photo 1" class="w-full h-full object-contain p-2">
+                        </div>
                         <input type="file" name="image" id="product-image-file" accept="image/*" 
                                class="w-full text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-black hover:file:bg-gold-400 file:cursor-pointer cursor-pointer">
-                        <span class="text-[10px] text-gray-500 mt-1 block">Une photo par défaut sera utilisée si vous n'en téléversez pas.</span>
+                        <span class="text-[10px] text-gray-500 block">Affichée en premier sur les cartes et la fiche produit (max 5 Mo).</span>
+                    </div>
+
+                    <!-- Photo 2 (Secondaire optionnelle) -->
+                    <div class="space-y-2.5 pt-4 border-t border-white/10">
+                        <label class="block text-xs font-semibold text-gray-300" for="product-image-file-2">
+                            Photo 2 — Vue secondaire (Optionnelle)
+                        </label>
+                        <div class="w-full h-36 rounded-2xl bg-[#12141c] border border-dashed border-white/15 flex flex-col items-center justify-center overflow-hidden relative" id="preview-container-2">
+                            <img id="image-preview-2" src="" alt="Prévisualisation Photo 2" class="hidden w-full h-full object-contain p-2">
+                            <span id="image-placeholder-2" class="text-[11px] text-slate-500 px-4 text-center">Aucune 2e photo sélectionnée</span>
+                        </div>
+                        <input type="file" name="image_2" id="product-image-file-2" accept="image/*" 
+                               class="w-full text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-white/10 file:text-white hover:file:bg-sky-500/30 file:cursor-pointer cursor-pointer">
+                        <span class="text-[10px] text-gray-500 block">Angle différent, détail ou vue portée (max 5 Mo).</span>
                     </div>
                 </div>
 
@@ -236,22 +250,27 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 2. Prévisualisation de l'image
-    const imageInput = document.getElementById('product-image-file');
-    const imagePreview = document.getElementById('image-preview');
-
-    if (imageInput && imagePreview) {
-        imageInput.addEventListener('change', function () {
+    // 2. Prévisualisation des 2 images
+    const bindPreview = (inputId, imgId, placeholderId) => {
+        const inp = document.getElementById(inputId);
+        const img = document.getElementById(imgId);
+        const ph = placeholderId ? document.getElementById(placeholderId) : null;
+        if (!inp || !img) return;
+        inp.addEventListener('change', function () {
             const file = this.files[0];
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function (e) {
-                    imagePreview.src = e.target.result;
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                    ph?.classList.add('hidden');
                 };
                 reader.readAsDataURL(file);
             }
         });
-    }
+    };
+    bindPreview('product-image-file', 'image-preview', null);
+    bindPreview('product-image-file-2', 'image-preview-2', 'image-placeholder-2');
 });
 </script>
 

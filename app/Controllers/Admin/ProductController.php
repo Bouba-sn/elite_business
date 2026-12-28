@@ -81,18 +81,28 @@ class ProductController extends Controller
         $validated['is_promo'] = $request->input('is_promo') ? 1 : 0;
         $validated['min_stock'] = 2;
 
-        // Secure MIME-verified image upload (max 5 MB)
-        $uploadedPath = FileUpload::storeImage(
+        // Secure MIME-verified image uploads (up to 2 photos, max 5 MB each)
+        $uploadDir = self::resolveProductImageDir();
+        $uploadedMain = FileUpload::storeImage(
             $request->file('image'),
-            dirname(__DIR__, 3) . '/public/assets/images/products',
+            $uploadDir,
             'products',
             'prod',
             5242880,
             'image'
         );
-        $validated['main_image'] = $uploadedPath ?? 'products/sneakers-3d.png';
+        $uploadedSecond = FileUpload::storeImage(
+            $request->file('image_2'),
+            $uploadDir,
+            'products',
+            'prod2',
+            5242880,
+            'image_2'
+        );
+        $validated['main_image'] = $uploadedMain ?? 'products/sneakers-3d.png';
 
         $id = Product::create($validated);
+        Product::syncGalleryImages($id, $validated['main_image'], $uploadedSecond, $validated['name']);
 
         if ($request->isAjax()) {
             return $this->json([
@@ -120,6 +130,7 @@ class ProductController extends Controller
         return $this->view('admin/products/edit', [
             'metaTitle' => "Modifier {$product['name']} | Elite Business",
             'product' => $product,
+            'secondImage' => Product::getSecondaryImage($id),
             'categories' => $categories,
             'brands' => $brands
         ], 'layouts/admin');
@@ -149,20 +160,33 @@ class ProductController extends Controller
         $validated['is_featured'] = $request->input('is_featured') ? 1 : 0;
         $validated['is_promo'] = $request->input('is_promo') ? 1 : 0;
 
-        // Secure MIME-verified image upload (max 5 MB)
-        $uploadedPath = FileUpload::storeImage(
+        // Secure MIME-verified image uploads (up to 2 photos, max 5 MB each)
+        $uploadDir = self::resolveProductImageDir();
+        $uploadedMain = FileUpload::storeImage(
             $request->file('image'),
-            dirname(__DIR__, 3) . '/public/assets/images/products',
+            $uploadDir,
             'products',
             'prod',
             5242880,
             'image'
         );
-        if ($uploadedPath !== null) {
-            $validated['main_image'] = $uploadedPath;
+        if ($uploadedMain !== null) {
+            $validated['main_image'] = $uploadedMain;
         }
 
+        $uploadedSecond = FileUpload::storeImage(
+            $request->file('image_2'),
+            $uploadDir,
+            'products',
+            'prod2',
+            5242880,
+            'image_2'
+        );
+        $removeSecond = (bool) $request->input('remove_image_2');
+
         Product::update($id, $validated);
+        $finalMain = $validated['main_image'] ?? (string) ($product['main_image'] ?? 'products/sneakers-3d.png');
+        Product::syncGalleryImages($id, $finalMain, $uploadedSecond, $validated['name'], $removeSecond);
 
         if ($request->isAjax()) {
             return $this->json([
@@ -185,5 +209,18 @@ class ProductController extends Controller
             'success' => true,
             'message' => 'Produit supprimé avec succès.'
         ]);
+    }
+
+    /**
+     * Resolves product images directory on both Laragon (public/assets/images/products)
+     * and flattened shared hosting (htdocs/assets/images/products).
+     */
+    private static function resolveProductImageDir(): string
+    {
+        $root = dirname(__DIR__, 3);
+        if (is_dir($root . '/public/assets/images')) {
+            return $root . '/public/assets/images/products';
+        }
+        return $root . '/assets/images/products';
     }
 }

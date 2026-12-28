@@ -133,6 +133,23 @@ if ($sampleOrder) {
 }
 assertTest("Module Créances (stats) et génération du reçu WhatsApp opérationnels", isset($debtStats['recovery_rate']) && $receiptOk);
 
+// 11. 2-photo product gallery sync & removal
+$galleryOk = false;
+if (!empty($firstProduct['id'])) {
+    $pid = (int) $firstProduct['id'];
+    $origMain = (string) $firstProduct['main_image'];
+    $origSecond = Product::getSecondaryImage($pid);
+    Product::syncGalleryImages($pid, $origMain, 'products/headset.png', (string) $firstProduct['name']);
+    $addedSecond = Product::getSecondaryImage($pid);
+    Product::syncGalleryImages($pid, $origMain, null, (string) $firstProduct['name'], true);
+    $removedSecond = Product::getSecondaryImage($pid);
+    if ($origSecond !== null) {
+        Product::syncGalleryImages($pid, $origMain, $origSecond, (string) $firstProduct['name']);
+    }
+    $galleryOk = ($addedSecond === 'products/headset.png' && $removedSecond === null);
+}
+assertTest("Gestion jusqu'à 2 photos par produit (ajout, lecture, suppression)", $galleryOk);
+
 echo "\n=========================================\n";
 echo "RÉSULTAT : {$passed}/{$total} tests validés avec succès !\n";
 echo "=========================================\n";

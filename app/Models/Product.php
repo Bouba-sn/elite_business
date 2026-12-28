@@ -85,6 +85,72 @@ class Product extends Model
         return $product;
     }
 
+    public static function getSecondaryImage(int $productId): ?string
+    {
+        $path = Database::value(
+            'SELECT path FROM product_images WHERE product_id = :pid AND is_main = 0 ORDER BY display_order ASC, id ASC LIMIT 1',
+            ['pid' => $productId]
+        );
+        return is_string($path) && $path !== '' ? $path : null;
+    }
+
+    public static function syncGalleryImages(
+        int $productId,
+        string $mainImage,
+        ?string $secondImage,
+        string $altText,
+        bool $removeSecond = false
+    ): void {
+        // 1. Sync main image (slot 1)
+        $mainRow = Database::fetch(
+            'SELECT id FROM product_images WHERE product_id = :pid AND is_main = 1 ORDER BY id ASC LIMIT 1',
+            ['pid' => $productId]
+        );
+        if ($mainRow) {
+            Database::update('product_images', [
+                'path' => $mainImage,
+                'alt_text' => $altText,
+                'display_order' => 1,
+            ], 'id = :id', ['id' => (int) $mainRow['id']]);
+        } else {
+            Database::insert('product_images', [
+                'product_id' => $productId,
+                'path' => $mainImage,
+                'alt_text' => $altText,
+                'display_order' => 1,
+                'is_main' => 1,
+            ]);
+        }
+
+        // 2. Sync optional secondary image (slot 2)
+        if ($removeSecond && $secondImage === null) {
+            Database::delete('product_images', 'product_id = :pid AND is_main = 0', ['pid' => $productId]);
+            return;
+        }
+
+        if ($secondImage !== null) {
+            $secondRow = Database::fetch(
+                'SELECT id FROM product_images WHERE product_id = :pid AND is_main = 0 ORDER BY display_order ASC, id ASC LIMIT 1',
+                ['pid' => $productId]
+            );
+            if ($secondRow) {
+                Database::update('product_images', [
+                    'path' => $secondImage,
+                    'alt_text' => $altText . ' — Vue 2',
+                    'display_order' => 2,
+                ], 'id = :id', ['id' => (int) $secondRow['id']]);
+            } else {
+                Database::insert('product_images', [
+                    'product_id' => $productId,
+                    'path' => $secondImage,
+                    'alt_text' => $altText . ' — Vue 2',
+                    'display_order' => 2,
+                    'is_main' => 0,
+                ]);
+            }
+        }
+    }
+
     public static function getRelated(int $categoryId, int $excludeId, int $limit = 4): array
     {
         return Database::fetchAll(
