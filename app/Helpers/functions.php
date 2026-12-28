@@ -53,6 +53,14 @@ if (!function_exists('is_https_request')) {
         if (str_contains((string) ($_SERVER['HTTP_CF_VISITOR'] ?? ''), '"https"')) {
             return true;
         }
+        $appUrl = (string) config('app.url', '');
+        if (str_starts_with($appUrl, 'https://')) {
+            $appHost = (string) parse_url($appUrl, PHP_URL_HOST);
+            $curHost = (string) ($_SERVER['HTTP_HOST'] ?? '');
+            if ($appHost !== '' && strcasecmp($appHost, explode(':', $curHost)[0]) === 0) {
+                return true;
+            }
+        }
         return false;
     }
 }
@@ -97,6 +105,9 @@ if (!function_exists('asset')) {
         $resolved = url('assets/' . $clean);
         if (!str_contains($clean, '?') && defined('BASE_PATH')) {
             $diskPath = BASE_PATH . '/public/assets/' . $clean;
+            if (!is_file($diskPath)) {
+                $diskPath = BASE_PATH . '/assets/' . $clean;
+            }
             if (is_file($diskPath)) {
                 $mtime = filemtime($diskPath);
                 if ($mtime !== false) {

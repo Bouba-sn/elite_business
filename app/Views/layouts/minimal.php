@@ -14,7 +14,7 @@
     <div class="w-full max-w-md">
         <div class="text-center mb-6">
             <a href="<?= route('home') ?>" class="inline-flex items-center gap-3">
-                <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business Logo" class="h-14 w-14 rounded-full ring-2 ring-sky-400/50 shadow-lg shadow-sky-500/25">
+                <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business Logo" class="h-16 w-16 rounded-full object-cover bg-black ring-2 ring-sky-300/75 shadow-lg shadow-sky-500/35">
             </a>
         </div>
         <?= \App\Core\View::section('content') ?>

@@ -37,7 +37,7 @@
         <!-- Brand Header -->
         <div class="px-5 py-5 border-b border-white/[0.06] flex items-center justify-between">
             <a href="<?= route('admin.dashboard') ?>" class="flex items-center gap-3 group">
-                <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business" class="h-9 w-9 rounded-full ring-2 ring-sky-400/50 shadow-md shadow-sky-500/20">
+                <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business" class="h-11 w-11 rounded-full object-cover bg-black ring-2 ring-sky-300/75 shadow-md shadow-sky-500/30">
                 <div class="leading-tight">
                     <span class="block text-sm font-black tracking-tight text-white">Élite <span class="text-sky-400">Business</span></span>
                     <span class="block text-[10px] text-slate-500 font-medium">Espace Admin</span>

@@ -52,13 +52,13 @@
 
                 <!-- Brand Logo -->
                 <a href="<?= route('home') ?>" class="flex items-center gap-3 group shrink-0">
-                    <div class="relative">
-                        <div class="absolute inset-0 rounded-full bg-sky-400/30 blur-md group-hover:bg-sky-400/50 transition-all"></div>
-                        <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business Logo" class="relative h-10 w-10 rounded-full object-cover ring-2 ring-sky-400/60 group-hover:ring-white transition-all duration-300 group-hover:scale-105">
+                    <div class="relative shrink-0">
+                        <div class="absolute -inset-0.5 rounded-full bg-sky-400/40 blur-md group-hover:bg-sky-300/60 transition-all"></div>
+                        <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business Logo" class="relative h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover bg-black ring-2 ring-sky-300/80 shadow-[0_0_20px_rgba(56,189,248,0.45)] group-hover:ring-white transition-all duration-300 group-hover:scale-105">
                     </div>
                     <div class="leading-tight">
-                        <span class="block text-sm sm:text-[15px] font-black tracking-wide text-white">ÉLITE <span class="text-sky-400">BUSINESS</span></span>
-                        <span class="block text-[10px] font-medium tracking-wider text-blue-200/70">Boutique 3.0 Dakar</span>
+                        <span class="block text-sm sm:text-base font-black tracking-wide text-white">ÉLITE <span class="text-sky-400">BUSINESS</span></span>
+                        <span class="block text-[10px] font-medium tracking-wider text-blue-200/75">Boutique 3.0 Dakar</span>
                     </div>
                 </a>
 
@@ -221,7 +221,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
             <div class="lg:col-span-2 space-y-4">
                 <div class="flex items-center gap-3">
-                    <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business Logo" class="h-12 w-12 rounded-full ring-2 ring-sky-400/40">
+                    <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business Logo" class="h-14 w-14 rounded-full object-cover bg-black ring-2 ring-sky-300/70 shadow-[0_0_18px_rgba(56,189,248,0.35)]">
                     <div>
                         <span class="block text-lg font-black text-white">ÉLITE <span class="text-sky-400">BUSINESS</span></span>
                         <span class="block text-xs text-slate-500">Boutique 3.0 Dakar</span>
