@@ -23,7 +23,7 @@
                     <?php if (!empty($selectedCategory)): ?>
                         <?= $totalCount ?> <?= $totalCount > 1 ? 'articles disponibles' : 'article disponible' ?> dans cet univers
                     <?php else: ?>
-                        <?= $totalCount ?> articles multi-univers disponibles en stock à Dakar (Vue 3D interactive)
+                        <?= $totalCount ?> articles multi-univers disponibles en stock à Dakar
                     <?php endif; ?>
                 </p>
             </div>

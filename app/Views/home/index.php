@@ -299,7 +299,7 @@ $firstShow = $showcaseItems[0] ?? [
             <div class="flex items-center gap-2.5">
                 <a id="studio-item-link" href="<?= $firstShow['url'] ?>"
                     class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1e82ff] to-[#1356e8] hover:from-[#3391ff] hover:to-[#1e66f5] text-white font-bold text-xs shadow-lg shadow-blue-900/40 transition-all">
-                    Voir en 3D &nearr;
+                    Voir l'article &nearr;
                 </a>
                 <button type="button" id="studio-item-cart" data-product-id="<?= $firstShow['id'] ?>"
                     class="btn-add-cart px-5 py-2.5 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#04124a] border border-white/25 font-bold text-xs backdrop-blur-md transition-all cursor-pointer">
@@ -319,8 +319,7 @@ $firstShow = $showcaseItems[0] ?? [
             <div>
                 <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Sélection Phare</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Nouveautés &amp; Articles 3D</h2>
-                <p class="text-xs text-slate-400 mt-1">Survolez chaque article pour l'effet relief 3D ou ouvrez sa fiche
-                    pour le faire pivoter à 360°.</p>
+                <p class="text-xs text-slate-400 mt-1">Découvrez nos dernières nouveautés disponibles en stock à Dakar.</p>
             </div>
             <a href="<?= route('shop', ['sort' => 'newest']) ?>"
                 class="text-sm text-sky-400 hover:text-sky-300 font-semibold">Voir tout &rarr;</a>

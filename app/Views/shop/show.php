@@ -13,21 +13,16 @@
     <!-- Product Main Card -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 glass-panel p-6 sm:p-10 rounded-3xl border border-sky-500/15">
 
-        <!-- Left: HD Photo Gallery + Interactive 3D 360° Viewer -->
+        <!-- Left: HD Photo Gallery -->
         <div class="lg:col-span-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                    Présentation Studio & 3D
+                    Présentation Studio HD
                 </span>
-                <button type="button" id="btn-toggle-3d-view"
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs shadow-lg shadow-sky-500/25 transition-all cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
-                    <span>Vue 3D 360°</span>
-                </button>
             </div>
 
-            <!-- 2D HD Studio View -->
+            <!-- HD Studio View -->
             <div id="product-2d-stage" class="scene-3d-wrapper">
                 <div class="card-3d aspect-square bg-gradient-to-b from-[#0f1930] to-[#080d1a] rounded-3xl overflow-hidden p-8 flex items-center justify-center border border-sky-400/20 relative">
                     <div class="card-3d-sheen"></div>
@@ -36,23 +31,6 @@
                          src="<?= asset('images/' . ($product['main_image'] ?? 'products/sneakers-3d.png')) ?>"
                          alt="<?= e($product['name']) ?>"
                          class="card-3d-float max-h-full max-w-full object-contain relative z-[2]">
-                </div>
-            </div>
-
-            <!-- Live Interactive Three.js 3D Stage -->
-            <div id="product-3d-stage"
-                 data-image="<?= asset('images/' . ($product['main_image'] ?? 'products/sneakers-3d.png')) ?>"
-                 class="hidden aspect-square rounded-3xl bg-[radial-gradient(circle_at_50%_40%,rgba(14,165,233,0.22),rgba(6,9,17,0.96)_72%)] border border-sky-400/35 overflow-hidden relative">
-            </div>
-
-            <!-- 3D Viewer Controls -->
-            <div id="product-3d-controls" class="hidden flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#0a1020] border border-sky-500/20 text-xs">
-                <span class="text-slate-400 pl-2">Glissez pour tourner l'article en 3D</span>
-                <div class="flex items-center gap-1.5">
-                    <button type="button" id="btn-3d-zoom-in" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-sky-500/20 text-white font-bold" title="Zoomer">+</button>
-                    <button type="button" id="btn-3d-zoom-out" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-sky-500/20 text-white font-bold" title="Dézoomer">-</button>
-                    <button type="button" id="btn-3d-spin" class="px-3 py-1.5 rounded-lg bg-sky-500 text-white font-semibold" title="Rotation auto">Auto</button>
-                    <button type="button" id="btn-3d-reset" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-semibold">Reset</button>
                 </div>
             </div>
 
@@ -85,13 +63,11 @@
                 <script>
                 document.addEventListener('DOMContentLoaded', () => {
                     const mainImg = document.getElementById('main-product-img');
-                    const stage3d = document.getElementById('product-3d-stage');
                     const thumbs = document.querySelectorAll('.product-thumb-btn');
                     thumbs.forEach((btn) => {
                         btn.addEventListener('click', () => {
                             const url = btn.dataset.thumbUrl;
                             if (mainImg && url) mainImg.src = url;
-                            if (stage3d && url) stage3d.dataset.image = url;
                             thumbs.forEach((b) => {
                                 b.classList.remove('border-sky-400', 'ring-2', 'ring-sky-400/35');
                                 b.classList.add('border-white/10', 'opacity-75');
