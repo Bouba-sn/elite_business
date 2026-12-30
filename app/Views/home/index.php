@@ -361,6 +361,66 @@ $firstShow = $showcaseItems[0] ?? [
 <?php endif; ?>
 
 <!-- =========================================================================
+     ATELIER CUSTOMISATION & DESIGNS PC
+     ========================================================================= -->
+<?php if (!empty($customDesigns)): ?>
+    <section id="customisation" class="py-16 bg-[#030926] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-bold uppercase tracking-wider">
+                        Atelier Dakar
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-2">Customisation &amp; Designs PC</h2>
+                    <p class="text-xs text-slate-400 mt-1">Skins vinyle haute résistance et créations sur-mesure posés par notre atelier.</p>
+                </div>
+                <a href="<?= route('custom') ?>" class="text-sm text-sky-400 hover:text-sky-300 font-semibold whitespace-nowrap">
+                    Voir tous les designs &rarr;
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <?php foreach ($customDesigns as $design): ?>
+                    <?php
+                        $rawImg = (string) ($design['image'] ?? '');
+                        $designImg = str_starts_with($rawImg, 'uploads/')
+                            ? url($rawImg)
+                            : (str_starts_with($rawImg, 'custom/') ? asset('images/' . $rawImg) : asset($rawImg));
+                    ?>
+                    <a href="<?= route('custom') ?>"
+                       class="group glass-panel rounded-3xl overflow-hidden border border-sky-400/15 hover:border-sky-400/60 transition-all duration-300 hover:shadow-[0_18px_40px_rgba(14,165,233,0.2)] flex flex-col">
+                        <div class="relative aspect-video overflow-hidden bg-[#070f28]">
+                            <img src="<?= $designImg ?>"
+                                 alt="<?= e($design['title']) ?>"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <?php if (!empty($design['price'])): ?>
+                                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#04113d]/90 border border-sky-400/40 text-sky-300 text-[11px] font-extrabold backdrop-blur-md">
+                                    <?= format_price($design['price']) ?>
+                                </span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+                            <div>
+                                <h3 class="text-base font-extrabold text-white group-hover:text-sky-300 transition-colors">
+                                    <?= e($design['title']) ?>
+                                </h3>
+                                <?php if (!empty($design['description'])): ?>
+                                    <p class="text-xs text-slate-400 mt-1 line-clamp-2"><?= e($design['description']) ?></p>
+                                <?php endif; ?>
+                            </div>
+                            <span class="text-xs font-bold text-sky-400 inline-flex items-center gap-1 pt-2">
+                                Personnaliser mon PC &rarr;
+                            </span>
+                        </div>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>
+
+<!-- =========================================================================
      BANNIÈRE WHATSAPP & COMMANDE RAPIDE
      ========================================================================= -->
 <section class="py-14 bg-[#030926]">

@@ -6,6 +6,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\Controller;
 use App\Core\Database;
+use App\Core\FileUpload;
 use App\Core\Request;
 use App\Core\Response;
 
@@ -46,25 +47,21 @@ class CustomController extends Controller
         $displayOrder = (int) $request->input('display_order', 0);
         $isActive = $request->input('is_active') ? 1 : 0;
 
-        // Image upload handling
-        $file = $request->file('image');
-        $imagePath = 'custom/skin-marble-gold.jpg'; // default fallback
-
-        if ($file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-            $allowedExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-            $ext = strtolower(pathinfo((string)$file['name'], PATHINFO_EXTENSION));
-            if (in_array($ext, $allowedExts, true)) {
-                $targetDir = dirname(__DIR__, 3) . '/public/assets/images/custom';
-                if (!is_dir($targetDir)) {
-                    @mkdir($targetDir, 0755, true);
-                }
-                $filename = 'skin_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $ext;
-                if (move_uploaded_file($file['tmp_name'], $targetDir . '/' . $filename)) {
-                    $imagePath = 'custom/' . $filename;
-                }
-            }
+        // Secure MIME-verified image upload (compatible Laragon & InfinityFree)
+        $uploadedImg = FileUpload::storeImage(
+            $request->file('image'),
+            self::resolveCustomImageDir(),
+            'custom',
+            'skin',
+            5242880,
+            'image'
+        );
+        if ($uploadedImg !== null) {
+            $imagePath = $uploadedImg;
         } elseif (!empty($request->input('existing_image'))) {
             $imagePath = trim((string) $request->input('existing_image'));
+        } else {
+            $imagePath = 'custom/skin-marble-gold.jpg';
         }
 
         Database::insert('custom_designs', [
@@ -99,21 +96,17 @@ class CustomController extends Controller
         $isActive = $request->input('is_active') ? 1 : 0;
         $imagePath = $design['image'];
 
-        // Optional new image
-        $file = $request->file('image');
-        if ($file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-            $allowedExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-            $ext = strtolower(pathinfo((string)$file['name'], PATHINFO_EXTENSION));
-            if (in_array($ext, $allowedExts, true)) {
-                $targetDir = dirname(__DIR__, 3) . '/public/assets/images/custom';
-                if (!is_dir($targetDir)) {
-                    @mkdir($targetDir, 0755, true);
-                }
-                $filename = 'skin_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $ext;
-                if (move_uploaded_file($file['tmp_name'], $targetDir . '/' . $filename)) {
-                    $imagePath = 'custom/' . $filename;
-                }
-            }
+        // Optional new image (MIME-verified, compatible Laragon & InfinityFree)
+        $uploadedImg = FileUpload::storeImage(
+            $request->file('image'),
+            self::resolveCustomImageDir(),
+            'custom',
+            'skin',
+            5242880,
+            'image'
+        );
+        if ($uploadedImg !== null) {
+            $imagePath = $uploadedImg;
         }
 
         Database::query(
@@ -168,5 +161,14 @@ class CustomController extends Controller
 
         $this->success('Statut de la demande mis à jour.');
         return $this->redirect(route('admin.custom') . '#requests');
+    }
+
+    private static function resolveCustomImageDir(): string
+    {
+        $root = dirname(__DIR__, 3);
+        if (is_dir($root . '/public/assets/images')) {
+            return $root . '/public/assets/images/custom';
+        }
+        return $root . '/assets/images/custom';
     }
 }

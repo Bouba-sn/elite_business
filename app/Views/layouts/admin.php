@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
     <script src="<?= asset('js/chart.min.js') ?>"></script>
 </head>
-<body class="dash-shell text-slate-200 min-h-screen flex font-sans antialiased">
+<body class="dash-shell text-slate-200 min-h-screen flex font-sans antialiased overflow-x-hidden">
 
     <?php
         $currentUri = parse_url($_SERVER['REQUEST_URI'] ?? '/admin', PHP_URL_PATH) ?: '/admin';
@@ -32,18 +32,25 @@
         }
     ?>
 
-    <!-- Left Workspace Sidebar (Agentix-inspired Dark Obsidian + White Active Pill) -->
-    <aside class="w-64 bg-[#070a12]/95 border-r border-white/[0.06] flex flex-col shrink-0 sticky top-0 h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="admin-sidebar-backdrop" class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Left Workspace Sidebar (Responsive Mobile Drawer + Desktop Collapsible/Hideable) -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#070a12]/98 border-r border-white/[0.06] flex flex-col shrink-0 h-screen -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 transition-all duration-300 ease-out">
         <!-- Brand Header -->
-        <div class="px-5 py-5 border-b border-white/[0.06] flex items-center justify-between">
-            <a href="<?= route('admin.dashboard') ?>" class="flex items-center gap-3 group">
-                <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business" class="h-11 w-11 rounded-full object-cover bg-black ring-2 ring-sky-300/75 shadow-md shadow-sky-500/30">
-                <div class="leading-tight">
-                    <span class="block text-sm font-black tracking-tight text-white">Élite <span class="text-sky-400">Business</span></span>
+        <div class="px-4 py-4 border-b border-white/[0.06] flex items-center justify-between gap-2">
+            <a href="<?= route('admin.dashboard') ?>" class="flex items-center gap-2.5 group min-w-0">
+                <img src="<?= asset('images/logo-header.png') ?>" alt="Élite Business" class="h-10 w-10 rounded-full object-cover bg-black ring-2 ring-sky-300/75 shadow-md shadow-sky-500/30 shrink-0">
+                <div class="leading-tight min-w-0">
+                    <span class="block text-sm font-black tracking-tight text-white truncate">Élite <span class="text-sky-400">Business</span></span>
                     <span class="block text-[10px] text-slate-500 font-medium">Espace Admin</span>
                 </div>
             </a>
-            <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" title="Système actif"></span>
+            <button type="button" id="btn-close-sidebar"
+                    class="w-8 h-8 rounded-lg bg-white/[0.05] hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                    title="Masquer le menu" aria-label="Masquer le menu latéral">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+            </button>
         </div>
 
         <!-- Grouped Navigation -->
@@ -145,26 +152,34 @@
     </aside>
 
     <!-- Main Workspace Area -->
-    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <!-- Top Utility Bar (Exact Agentix Workspace Style) -->
-        <header class="h-16 border-b border-white/[0.06] bg-[#070a12]/70 backdrop-blur-xl flex items-center justify-between px-6 lg:px-8 sticky top-0 z-30">
-            <div class="flex items-center gap-2 text-xs text-slate-400">
-                <span class="text-slate-500">Espace Admin</span>
-                <span class="text-slate-600">/</span>
-                <span class="text-white font-semibold"><?= e($metaTitle ?? 'Tableau de Bord') ?></span>
+    <div class="flex-1 flex flex-col min-w-0 w-full overflow-x-hidden">
+        <!-- Top Utility Bar (Responsive Mobile + Sidebar Toggle) -->
+        <header class="h-16 border-b border-white/[0.06] bg-[#070a12]/80 backdrop-blur-xl flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 sticky top-0 z-30">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button type="button" id="btn-toggle-sidebar"
+                        class="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-slate-200 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                        title="Afficher / Masquer le menu latéral" aria-label="Afficher ou masquer le menu latéral" aria-expanded="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="flex items-center gap-1.5 text-xs text-slate-400 min-w-0">
+                    <span class="hidden sm:inline text-slate-500 shrink-0">Espace Admin</span>
+                    <span class="hidden sm:inline text-slate-600 shrink-0">/</span>
+                    <span class="text-white font-semibold truncate"><?= e($metaTitle ?? 'Tableau de Bord') ?></span>
+                </div>
             </div>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <a href="<?= route('admin.debts.create') ?>" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] text-slate-200 text-xs font-semibold transition-all">
                     <span>+ Créance</span>
                 </a>
-                <a href="<?= route('admin.sales.create') ?>" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-bold shadow-lg shadow-sky-500/25 transition-all">
-                    <span>+ Vente Boutique</span>
+                <a href="<?= route('admin.sales.create') ?>" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-bold shadow-lg shadow-sky-500/25 transition-all whitespace-nowrap">
+                    <span class="sm:hidden">+ Vente</span>
+                    <span class="hidden sm:inline">+ Vente Boutique</span>
                 </a>
             </div>
         </header>
 
-        <main class="p-6 lg:p-8 flex-1 max-w-[1440px] w-full mx-auto">
+        <main class="p-4 sm:p-6 lg:p-8 flex-1 max-w-[1440px] w-full mx-auto">
             <?php if ($flashSuccess = flash('success')): ?>
                 <div class="mb-6 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-4 py-3 rounded-2xl text-xs font-semibold flex items-center gap-2.5 shadow-lg">
                     <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
@@ -186,6 +201,77 @@
         </main>
     </div>
 
+    <script>
+    (function () {
+        const sidebar = document.getElementById('admin-sidebar');
+        const backdrop = document.getElementById('admin-sidebar-backdrop');
+        const toggleBtn = document.getElementById('btn-toggle-sidebar');
+        const closeBtn = document.getElementById('btn-close-sidebar');
+        if (!sidebar) return;
+
+        const STORAGE_KEY = 'eb_admin_sidebar_collapsed';
+        const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+
+        const openMobile = () => {
+            sidebar.classList.add('is-open');
+            backdrop?.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            toggleBtn?.setAttribute('aria-expanded', 'true');
+        };
+
+        const closeMobile = () => {
+            sidebar.classList.remove('is-open');
+            backdrop?.classList.add('hidden');
+            document.body.style.overflow = '';
+            toggleBtn?.setAttribute('aria-expanded', 'false');
+        };
+
+        const setDesktopCollapsed = (collapsed) => {
+            sidebar.classList.toggle('is-collapsed', collapsed);
+            toggleBtn?.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            try { localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0'); } catch {}
+        };
+
+        // Restore desktop preference on load
+        try {
+            if (isDesktop() && localStorage.getItem(STORAGE_KEY) === '1') {
+                sidebar.classList.add('is-collapsed');
+                toggleBtn?.setAttribute('aria-expanded', 'false');
+            }
+        } catch {}
+
+        toggleBtn?.addEventListener('click', () => {
+            if (isDesktop()) {
+                setDesktopCollapsed(!sidebar.classList.contains('is-collapsed'));
+            } else if (sidebar.classList.contains('is-open')) {
+                closeMobile();
+            } else {
+                openMobile();
+            }
+        });
+
+        closeBtn?.addEventListener('click', () => {
+            if (isDesktop()) {
+                setDesktopCollapsed(true);
+            } else {
+                closeMobile();
+            }
+        });
+
+        backdrop?.addEventListener('click', closeMobile);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !isDesktop() && sidebar.classList.contains('is-open')) {
+                closeMobile();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (isDesktop()) {
+                closeMobile();
+            }
+        });
+    })();
+    </script>
     <script src="<?= asset('js/admin.js') ?>"></script>
 </body>
 </html>

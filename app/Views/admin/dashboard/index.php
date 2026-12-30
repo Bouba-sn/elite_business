@@ -42,8 +42,8 @@ foreach ($chartData['payments'] ?? [] as $pm) {
         </div>
     </div>
 
-    <!-- ROW 1 : 5-CARD KPI STRIP (4 OBSIDIAN CARDS + 1 HIGHLIGHTED SOLID ELECTRIC BLUE CARD) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <!-- ROW 1 : 5-CARD KPI STRIP (RESPONSIVE MOBILE 1 -> 2 -> 3 -> 5 COLS) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
 
         <!-- KPI 1 : Commandes Globales -->
         <div class="dash-card p-5 rounded-2xl flex flex-col justify-between">
@@ -139,7 +139,7 @@ foreach ($chartData['payments'] ?? [] as $pm) {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
         <!-- CHART 1 : ÉVOLUTION DES VENTES (SPLINE AREA CHART) -->
-        <div class="lg:col-span-6 dash-card p-6 rounded-2xl flex flex-col justify-between">
+        <div class="lg:col-span-6 dash-card p-4 sm:p-6 rounded-2xl flex flex-col justify-between">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
                     <h2 class="text-sm font-extrabold text-white">Évolution des Ventes</h2>
@@ -248,7 +248,7 @@ foreach ($chartData['payments'] ?? [] as $pm) {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
         <!-- Left : Live Orders & POS Queue -->
-        <div class="lg:col-span-7 dash-card p-6 rounded-2xl space-y-4">
+        <div class="lg:col-span-7 dash-card p-4 sm:p-6 rounded-2xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
                 <div>
                     <h3 class="text-sm font-extrabold text-white">File des Ventes & Commandes Récentes</h3>
@@ -261,8 +261,8 @@ foreach ($chartData['payments'] ?? [] as $pm) {
                 </div>
             </div>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
+            <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+                <table class="w-full min-w-[540px] text-left text-xs">
                     <thead>
                         <tr class="text-slate-500 border-b border-white/[0.06] uppercase text-[10px] tracking-wider">
                             <th class="pb-3">Canal</th>

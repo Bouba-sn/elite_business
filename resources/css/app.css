@@ -212,6 +212,22 @@
   color: #0284c7 !important;
 }
 
+/* Responsive Admin Sidebar Drawer (Mobile) & Collapsible Mode (Desktop) */
+#admin-sidebar.is-open {
+  transform: translateX(0) !important;
+}
+
+@media (min-width: 1024px) {
+  #admin-sidebar.is-collapsed {
+    width: 0 !important;
+    min-width: 0 !important;
+    border-right-width: 0 !important;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+}
+
 /* =========================================================
    3D VIRTUAL BOUTIQUE CARDS & SHOWROOM DEPTH EFFECTS
    ========================================================= */
