@@ -184,6 +184,32 @@ assertTest(
     str_contains($iniErrMsg, 'trop volumineuse')
 );
 
+// 13. Customisation amount normalization & WhatsApp receipt without product_id
+$customNormOk = \App\Controllers\Admin\CustomController::normalizeAmount("10 000 FCFA") === '10000'
+    && \App\Controllers\Admin\CustomController::normalizeAmount("5\u{00A0}500,5") === '5500.5';
+$customReceiptUrl = Order::whatsappReceiptUrl([
+    'order_number' => 'EB-VNT-20261231-ABCDE',
+    'customer_firstname' => 'Moussa',
+    'customer_lastname' => 'Diop',
+    'customer_phone' => '774731493',
+    'payment_method' => 'wave',
+    'total' => 10000,
+    'created_at' => date('Y-m-d H:i:s'),
+    'items' => [[
+        'product_id' => null,
+        'product_name' => 'Customisation : Marbre Noir & Or (PC Portable)',
+        'quantity' => 1,
+        'total_price' => 10000,
+    ]],
+]);
+assertTest(
+    "Enregistrement customisation : normalisation montant et reçu WhatsApp sans product_id",
+    $customNormOk
+        && str_starts_with($customReceiptUrl, 'https://wa.me/221774731493?text=')
+        && str_contains(rawurldecode($customReceiptUrl), 'Customisation : Marbre Noir')
+        && str_contains(rawurldecode($customReceiptUrl), 'Merci pour votre confiance')
+);
+
 echo "\n=========================================\n";
 echo "RÉSULTAT : {$passed}/{$total} tests validés avec succès !\n";
 echo "=========================================\n";

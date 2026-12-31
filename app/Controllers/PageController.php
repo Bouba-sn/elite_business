@@ -76,30 +76,44 @@ class PageController extends Controller
             'notes' => 'nullable|string'
         ]);
 
-        // Secure MIME-verified upload (max 10 MB)
+        // Secure MIME-verified upload (compatible Laragon & InfinityFree, max 8 MB)
+        $root = dirname(__DIR__, 2);
+        $uploadDir = is_dir($root . '/public/assets/images') && is_file($root . '/public/index.php')
+            ? $root . '/public/assets/images/custom/requests'
+            : $root . '/assets/images/custom/requests';
+
         $imagePath = FileUpload::storeImage(
             $request->file('custom_image'),
-            dirname(__DIR__, 2) . '/public/uploads/custom',
-            'uploads/custom',
-            'custom',
-            10485760,
+            $uploadDir,
+            'custom/requests',
+            'req',
+            8388608,
             'custom_image'
         );
 
+        $notesParts = [];
+        if (!empty($validated['dimensions'])) {
+            $notesParts[] = 'Modèle / Taille : ' . trim((string) $validated['dimensions']);
+        }
+        if (!empty($validated['notes'])) {
+            $notesParts[] = trim((string) $validated['notes']);
+        }
+        if ($imagePath !== null) {
+            $notesParts[] = 'Image : ' . $imagePath;
+        }
+
         Database::insert('custom_requests', [
-            'name' => $validated['name'],
-            'email' => null,
-            'phone' => $validated['phone'],
-            'computer_type' => $validated['computer_type'],
-            'dimensions' => $validated['dimensions'] ?? null,
-            'budget' => !empty($validated['budget']) ? $validated['budget'] : '5 000 FCFA',
-            'usage_type' => $validated['usage_type'],
+            'name' => mb_substr((string) $validated['name'], 0, 100),
+            'email' => 'client@elitebusiness.sn',
+            'phone' => mb_substr((string) $validated['phone'], 0, 30),
+            'computer_type' => mb_substr((string) $validated['computer_type'], 0, 50),
+            'budget' => mb_substr(!empty($validated['budget']) ? (string) $validated['budget'] : '5 000 FCFA', 0, 50),
+            'usage_type' => mb_substr((string) $validated['usage_type'], 0, 50),
             'ram' => null,
-            'storage' => $validated['storage'] ?? 'Seulement le dessus (5 000 FCFA)',
+            'storage' => mb_substr((string) ($validated['storage'] ?? 'Demande web'), 0, 50),
             'gpu' => null,
-            'cpu' => null,
-            'notes' => $validated['notes'] ?? null,
-            'image_path' => $imagePath
+            'cpu' => !empty($validated['dimensions']) ? mb_substr((string) $validated['dimensions'], 0, 50) : null,
+            'notes' => !empty($notesParts) ? implode(' | ', $notesParts) : null,
         ]);
 
         return $this->json([

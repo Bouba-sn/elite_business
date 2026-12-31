@@ -5,26 +5,21 @@
     <!-- En-tête -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h2 class="text-xl font-bold text-white">Designs de Customisation & Demandes Clients</h2>
-            <p class="text-xs text-gray-400">Gérez les skins/modèles présentés sur le site et traitez les commandes sur-mesure</p>
+            <h2 class="text-xl font-bold text-white">Designs de Customisation &amp; Demandes Clients</h2>
+            <p class="text-xs text-gray-400">Gérez les skins/modèles présentés sur le site et enregistrez vos customisations clients</p>
         </div>
-        <button type="button" onclick="openCreateDesignModal()" class="px-5 py-2.5 rounded-full bg-gold-500 hover:bg-gold-400 text-black font-bold text-xs shadow-lg shadow-gold-500/20 transition-all flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-            <span>+ Ajouter un Design</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+            <a href="<?= route('admin.custom.create') ?>"
+               class="px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs shadow-lg shadow-sky-500/25 transition-all flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                <span>Enregistrer une Customisation</span>
+            </a>
+            <button type="button" onclick="openCreateDesignModal()" class="px-5 py-2.5 rounded-full bg-gold-500 hover:bg-gold-400 text-black font-bold text-xs shadow-lg shadow-gold-500/20 transition-all flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                <span>Ajouter un Design</span>
+            </button>
+        </div>
     </div>
-
-    <!-- Flash message -->
-    <?php if (flash('success')): ?>
-        <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-4 py-3 rounded-2xl text-xs flex items-center justify-between">
-            <span><?= e(flash('success')) ?></span>
-        </div>
-    <?php endif; ?>
-    <?php if (flash('error')): ?>
-        <div class="bg-rose-500/10 border border-rose-500/30 text-rose-400 px-4 py-3 rounded-2xl text-xs flex items-center justify-between">
-            <span><?= e(flash('error')) ?></span>
-        </div>
-    <?php endif; ?>
 
     <!-- SECTION 1 : MODÈLES DE DESIGNS EN BOUTIQUE -->
     <div class="space-y-4">

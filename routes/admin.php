@@ -31,6 +31,8 @@ $router->group(['prefix' => 'admin', 'middleware' => 'admin'], function (Router 
         $r->post('/produits/{id}/supprimer', [ProductController::class, 'destroy'], 'admin.products.destroy');
 
         $r->get('/custom', [CustomController::class, 'index'], 'admin.custom');
+        $r->get('/custom/enregistrer', [CustomController::class, 'createRecord'], 'admin.custom.create');
+        $r->post('/custom/enregistrer', [CustomController::class, 'storeRecord'], 'admin.custom.store');
         $r->post('/custom/designs/creer', [CustomController::class, 'storeDesign'], 'admin.custom.designs.store');
         $r->post('/custom/designs/{id}/modifier', [CustomController::class, 'updateDesign'], 'admin.custom.designs.update');
         $r->post('/custom/designs/{id}/supprimer', [CustomController::class, 'destroyDesign'], 'admin.custom.designs.destroy');
