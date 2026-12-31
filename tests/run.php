@@ -150,6 +150,40 @@ if (!empty($firstProduct['id'])) {
 }
 assertTest("Gestion jusqu'à 2 photos par produit (ajout, lecture, suppression)", $galleryOk);
 
+// 12. Product payload normalization & FileUpload clear server-size error
+$normalized = \App\Controllers\Admin\ProductController::normalizePayload([
+    'name' => 'Sac Premium',
+    'price' => "25 000 FCFA",
+    'sale_price' => "19\u{00A0}500,5",
+    'stock' => ' 12 ',
+    'sku' => '',
+], true);
+assertTest(
+    "Normalisation prix/stock/SKU auto sur création produit",
+    $normalized['price'] === '25000'
+        && $normalized['sale_price'] === '19500.5'
+        && $normalized['stock'] === '12'
+        && preg_match('/^SAC-\d{4,5}$/', (string) $normalized['sku']) === 1
+);
+
+$iniErrMsg = '';
+try {
+    FileUpload::storeImage(
+        ['name' => 'big.jpg', 'tmp_name' => '', 'error' => UPLOAD_ERR_INI_SIZE, 'size' => 0],
+        sys_get_temp_dir(),
+        'products',
+        'prod',
+        8388608,
+        'image'
+    );
+} catch (ValidationException $ve) {
+    $iniErrMsg = (string) ($ve->errors()['image'] ?? '');
+}
+assertTest(
+    "FileUpload renvoie un message précis en français si l'image dépasse upload_max_filesize",
+    str_contains($iniErrMsg, 'trop volumineuse')
+);
+
 echo "\n=========================================\n";
 echo "RÉSULTAT : {$passed}/{$total} tests validés avec succès !\n";
 echo "=========================================\n";

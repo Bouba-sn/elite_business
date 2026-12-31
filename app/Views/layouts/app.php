@@ -202,10 +202,21 @@
         </div>
     <?php endif; ?>
 
-    <?php if (flash('error')): ?>
+    <?php
+        $frontFlashError = flash('error');
+        $frontValidationErrors = errors();
+    ?>
+    <?php if ($frontFlashError || !empty($frontValidationErrors)): ?>
         <div class="max-w-7xl mx-auto px-4 mt-4 w-full">
-            <div class="bg-rose-500/10 border border-rose-500/30 text-rose-300 px-4 py-3 rounded-xl flex items-center justify-between text-sm">
-                <span><?= e(flash('error')) ?></span>
+            <div class="bg-rose-500/10 border border-rose-500/30 text-rose-200 px-4 py-3 rounded-xl text-sm space-y-1.5" role="alert">
+                <p class="font-semibold text-rose-300"><?= e($frontFlashError ?: 'Veuillez corriger les erreurs ci-dessous :') ?></p>
+                <?php if (!empty($frontValidationErrors)): ?>
+                    <ul class="list-disc list-inside text-xs space-y-0.5 text-rose-200/95">
+                        <?php foreach ($frontValidationErrors as $errMsg): ?>
+                            <li><?= e((string) $errMsg) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
             </div>
         </div>
     <?php endif; ?>

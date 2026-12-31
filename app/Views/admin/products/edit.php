@@ -155,13 +155,15 @@
                     <!-- Photo 1 (Principale) -->
                     <div class="space-y-2.5">
                         <label class="block text-xs font-semibold text-gray-300" for="product-image-file">
-                            Photo 1 — Principale
+                            Photo 1 — Principale (JPG, PNG, WebP, AVIF)
                         </label>
-                        <div class="w-full h-40 rounded-2xl bg-[#12141c] border border-white/10 flex flex-col items-center justify-center overflow-hidden relative group" id="preview-container">
+                        <div class="w-full h-40 rounded-2xl bg-[#12141c] border <?= error('image') ? 'border-rose-500' : 'border-white/10' ?> flex flex-col items-center justify-center overflow-hidden relative group" id="preview-container">
                             <img id="image-preview" src="<?= asset('images/' . ($product['main_image'] ?? 'products/sneakers-3d.png')) ?>" alt="<?= e($product['name']) ?>" class="w-full h-full object-contain p-2">
                         </div>
-                        <input type="file" name="image" id="product-image-file" accept="image/*" 
+                        <input type="file" name="image" id="product-image-file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/*" 
                                class="w-full text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-black hover:file:bg-gold-400 file:cursor-pointer cursor-pointer">
+                        <span id="image-status-1" class="text-[10px] text-gray-500 block">Compression automatique si la photo est volumineuse.</span>
+                        <?php if ($err = error('image')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                     </div>
 
                     <!-- Photo 2 (Secondaire optionnelle) -->
@@ -169,15 +171,17 @@
                         <label class="block text-xs font-semibold text-gray-300" for="product-image-file-2">
                             Photo 2 — Vue secondaire (Optionnelle)
                         </label>
-                        <div class="w-full h-36 rounded-2xl bg-[#12141c] border border-dashed border-white/15 flex flex-col items-center justify-center overflow-hidden relative" id="preview-container-2">
+                        <div class="w-full h-36 rounded-2xl bg-[#12141c] border border-dashed <?= error('image_2') ? 'border-rose-500' : 'border-white/15' ?> flex flex-col items-center justify-center overflow-hidden relative" id="preview-container-2">
                             <img id="image-preview-2"
                                  src="<?= !empty($secondImage) ? asset('images/' . $secondImage) : '' ?>"
                                  alt="<?= e($product['name']) ?> — Vue 2"
                                  class="<?= !empty($secondImage) ? '' : 'hidden' ?> w-full h-full object-contain p-2">
                             <span id="image-placeholder-2" class="<?= !empty($secondImage) ? 'hidden' : '' ?> text-[11px] text-slate-500 px-4 text-center">Aucune 2e photo enregistrée</span>
                         </div>
-                        <input type="file" name="image_2" id="product-image-file-2" accept="image/*" 
+                        <input type="file" name="image_2" id="product-image-file-2" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/*" 
                                class="w-full text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-white/10 file:text-white hover:file:bg-sky-500/30 file:cursor-pointer cursor-pointer">
+                        <span id="image-status-2" class="text-[10px] text-gray-500 block">Compression automatique si la photo est volumineuse.</span>
+                        <?php if ($err = error('image_2')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                         <?php if (!empty($secondImage)): ?>
                             <label class="flex items-center gap-2 text-[11px] text-rose-300 cursor-pointer pt-1">
                                 <input type="checkbox" name="remove_image_2" value="1" class="w-3.5 h-3.5 rounded bg-gray-900 border-rose-400/40 text-rose-500">
@@ -242,26 +246,85 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const bindPreview = (inputId, imgId, placeholderId) => {
+    const SAFE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    const MAX_RAW_BYTES = 1500 * 1024;
+    const MAX_DIM = 1600;
+
+    const optimizeImageIfNeeded = (file, statusEl) => new Promise((resolve) => {
+        const needsResize = file.size > MAX_RAW_BYTES;
+        const needsConvert = file.type && !SAFE_TYPES.includes(file.type.toLowerCase());
+        if (!needsResize && !needsConvert) {
+            if (statusEl) {
+                statusEl.textContent = `Photo prête (${Math.max(1, Math.round(file.size / 1024))} Ko).`;
+                statusEl.className = 'text-[10px] text-emerald-400 block';
+            }
+            resolve(file);
+            return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => resolve(file);
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onerror = () => resolve(file);
+            img.onload = () => {
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (w > MAX_DIM || h > MAX_DIM) {
+                    const ratio = Math.min(MAX_DIM / w, MAX_DIM / h);
+                    w = Math.max(1, Math.round(w * ratio));
+                    h = Math.max(1, Math.round(h * ratio));
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) { resolve(file); return; }
+                ctx.drawImage(img, 0, 0, w, h);
+                const isPng = (file.type || '').toLowerCase() === 'image/png';
+                const targetMime = isPng ? 'image/webp' : 'image/jpeg';
+                const targetExt = isPng ? 'webp' : 'jpg';
+                canvas.toBlob((blob) => {
+                    if (!blob) { resolve(file); return; }
+                    const baseName = (file.name || 'photo').replace(/\.[^.]+$/, '');
+                    const optimized = new File([blob], `${baseName}.${targetExt}`, { type: blob.type || targetMime });
+                    if (statusEl) {
+                        statusEl.textContent = `Optimisée automatiquement : ${Math.max(1, Math.round(optimized.size / 1024))} Ko (prête à enregistrer).`;
+                        statusEl.className = 'text-[10px] text-emerald-400 block';
+                    }
+                    resolve(optimized);
+                }, targetMime, 0.85);
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    const bindPreview = (inputId, imgId, placeholderId, statusId) => {
         const inp = document.getElementById(inputId);
         const img = document.getElementById(imgId);
         const ph = placeholderId ? document.getElementById(placeholderId) : null;
+        const statusEl = statusId ? document.getElementById(statusId) : null;
         if (!inp || !img) return;
-        inp.addEventListener('change', function () {
+        inp.addEventListener('change', async function () {
             const file = this.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    img.src = e.target.result;
-                    img.classList.remove('hidden');
-                    ph?.classList.add('hidden');
-                };
-                reader.readAsDataURL(file);
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                ph?.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+            const processed = await optimizeImageIfNeeded(file, statusEl);
+            if (processed !== file && typeof DataTransfer !== 'undefined') {
+                const dt = new DataTransfer();
+                dt.items.add(processed);
+                inp.files = dt.files;
             }
         });
     };
-    bindPreview('product-image-file', 'image-preview', null);
-    bindPreview('product-image-file-2', 'image-preview-2', 'image-placeholder-2');
+    bindPreview('product-image-file', 'image-preview', null, 'image-status-1');
+    bindPreview('product-image-file-2', 'image-preview-2', 'image-placeholder-2', 'image-status-2');
 });
 </script>
 

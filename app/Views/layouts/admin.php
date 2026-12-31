@@ -188,12 +188,27 @@
                     <span><?= e($flashSuccess) ?></span>
                 </div>
             <?php endif; ?>
-            <?php if ($flashError = flash('error')): ?>
-                <div class="mb-6 bg-rose-500/10 border border-rose-500/30 text-rose-300 px-4 py-3 rounded-2xl text-xs font-semibold flex items-center gap-2.5 shadow-lg">
-                    <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                    </span>
-                    <span><?= e($flashError) ?></span>
+            <?php
+                $flashError = flash('error');
+                $validationErrors = errors();
+            ?>
+            <?php if ($flashError || !empty($validationErrors)): ?>
+                <div class="mb-6 bg-rose-500/10 border border-rose-500/30 text-rose-200 px-4 py-3.5 rounded-2xl text-xs shadow-lg" role="alert">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        </span>
+                        <div class="space-y-1.5 min-w-0">
+                            <p class="font-bold text-rose-300"><?= e($flashError ?: 'Veuillez corriger les erreurs ci-dessous :') ?></p>
+                            <?php if (!empty($validationErrors)): ?>
+                                <ul class="list-disc list-inside space-y-1 text-rose-200/95 font-medium">
+                                    <?php foreach ($validationErrors as $errMsg): ?>
+                                        <li><?= e((string) $errMsg) ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
+                        </div>
+                    </div>
                 </div>
             <?php endif; ?>
 

@@ -40,8 +40,9 @@
                         <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="name">
                             Nom du Produit <span class="text-rose-400">*</span>
                         </label>
-                        <input type="text" name="name" id="name" required placeholder="Ex: ASUS ROG Strix G16 (2024) - Intel i7, RTX 4070" 
-                               class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                        <input type="text" name="name" id="name" required value="<?= e((string) old('name')) ?>" placeholder="Ex: ASUS ROG Strix G16 (2024) - Intel i7, RTX 4070" 
+                               class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border <?= error('name') ? 'border-rose-500' : 'border-white/10' ?> focus:border-gold-400 focus:outline-none transition-all">
+                        <?php if ($err = error('name')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -50,12 +51,13 @@
                                 Catégorie <span class="text-rose-400">*</span>
                             </label>
                             <select name="category_id" id="category_id" required 
-                                    class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none cursor-pointer">
+                                    class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border <?= error('category_id') ? 'border-rose-500' : 'border-white/10' ?> focus:border-gold-400 focus:outline-none cursor-pointer">
                                 <option value="">-- Sélectionner une catégorie --</option>
-                                <?php foreach ($categories as $cat): ?>
-                                    <option value="<?= $cat['id'] ?>"><?= e($cat['name']) ?></option>
+                                <?php $oldCat = (string) old('category_id'); foreach ($categories as $cat): ?>
+                                    <option value="<?= $cat['id'] ?>" <?= $oldCat === (string) $cat['id'] ? 'selected' : '' ?>><?= e($cat['name']) ?></option>
                                 <?php endforeach; ?>
                             </select>
+                            <?php if ($err = error('category_id')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                         </div>
 
                         <div>
@@ -63,12 +65,13 @@
                                 Marque (Optionnel)
                             </label>
                             <select name="brand_id" id="brand_id" 
-                                    class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none cursor-pointer">
+                                    class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border <?= error('brand_id') ? 'border-rose-500' : 'border-white/10' ?> focus:border-gold-400 focus:outline-none cursor-pointer">
                                 <option value="">-- Aucune marque --</option>
-                                <?php foreach ($brands as $brand): ?>
-                                    <option value="<?= $brand['id'] ?>"><?= e($brand['name']) ?></option>
+                                <?php $oldBrand = (string) old('brand_id'); foreach ($brands as $brand): ?>
+                                    <option value="<?= $brand['id'] ?>" <?= $oldBrand === (string) $brand['id'] ? 'selected' : '' ?>><?= e($brand['name']) ?></option>
                                 <?php endforeach; ?>
                             </select>
+                            <?php if ($err = error('brand_id')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                         </div>
                     </div>
 
@@ -76,7 +79,7 @@
                         <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="short_description">
                             Description Courte (Résumé)
                         </label>
-                        <input type="text" name="short_description" id="short_description" placeholder="Ex: Écran 16'' 240Hz, Core i7-13650HX, 16 Go DDR5, 1 To NVMe SSD" 
+                        <input type="text" name="short_description" id="short_description" value="<?= e((string) old('short_description')) ?>" placeholder="Ex: Écran 16'' 240Hz, Core i7-13650HX, 16 Go DDR5, 1 To NVMe SSD" 
                                class="w-full bg-[#12141c] text-white text-xs px-4 py-2.5 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
                     </div>
 
@@ -85,7 +88,7 @@
                             Description Complète & Spécifications Techniques
                         </label>
                         <textarea name="description" id="description" rows="5" placeholder="Détaillez le produit, ses caractéristiques (processeur, RAM, stockage, connectique, garantie)..." 
-                                  class="w-full bg-[#12141c] text-white text-xs p-4 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all"></textarea>
+                                  class="w-full bg-[#12141c] text-white text-xs p-4 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all"><?= e((string) old('description')) ?></textarea>
                     </div>
                 </div>
 
@@ -100,16 +103,18 @@
                             <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="price">
                                 Prix Standard (FCFA) <span class="text-rose-400">*</span>
                             </label>
-                            <input type="number" step="1" min="0" name="price" id="price" required placeholder="Ex: 850000" 
-                                   class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                            <input type="number" step="1" min="0" name="price" id="price" required value="<?= e((string) old('price')) ?>" placeholder="Ex: 850000" 
+                                   class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border <?= error('price') ? 'border-rose-500' : 'border-white/10' ?> focus:border-gold-400 focus:outline-none transition-all">
+                            <?php if ($err = error('price')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                         </div>
 
                         <div>
                             <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="sale_price">
                                 Prix Promotionnel (FCFA, optionnel)
                             </label>
-                            <input type="number" step="1" min="0" name="sale_price" id="sale_price" placeholder="Ex: 799000" 
-                                   class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                            <input type="number" step="1" min="0" name="sale_price" id="sale_price" value="<?= e((string) old('sale_price')) ?>" placeholder="Ex: 799000" 
+                                   class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border <?= error('sale_price') ? 'border-rose-500' : 'border-white/10' ?> focus:border-gold-400 focus:outline-none transition-all">
+                            <?php if ($err = error('sale_price')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                             <span class="text-[10px] text-gray-500 mt-1 block">Laissez vide si le produit n'est pas en promotion.</span>
                         </div>
                     </div>
@@ -119,21 +124,23 @@
                             <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="stock">
                                 Quantité en Stock Initial <span class="text-rose-400">*</span>
                             </label>
-                            <input type="number" min="0" name="stock" id="stock" value="5" required 
-                                   class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                            <input type="number" min="0" name="stock" id="stock" value="<?= e((string) old('stock', '5')) ?>" required 
+                                   class="w-full bg-[#12141c] text-white text-sm px-4 py-3 rounded-xl border <?= error('stock') ? 'border-rose-500' : 'border-white/10' ?> focus:border-gold-400 focus:outline-none transition-all">
+                            <?php if ($err = error('stock')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                         </div>
 
                         <div>
                             <label class="block text-xs font-semibold text-gray-300 mb-1.5" for="sku">
-                                Référence / Code SKU <span class="text-rose-400">*</span>
+                                Référence / Code SKU <span class="text-gray-500 font-normal">(auto si vide)</span>
                             </label>
                             <div class="flex gap-2">
-                                <input type="text" name="sku" id="sku" required placeholder="Ex: LAP-ROG-G16" 
-                                       class="flex-1 bg-[#12141c] text-white font-mono text-xs px-4 py-3 rounded-xl border border-white/10 focus:border-gold-400 focus:outline-none transition-all">
+                                <input type="text" name="sku" id="sku" value="<?= e((string) old('sku')) ?>" placeholder="Ex: LAP-ROG-G16" 
+                                       class="flex-1 bg-[#12141c] text-white font-mono text-xs px-4 py-3 rounded-xl border <?= error('sku') ? 'border-rose-500' : 'border-white/10' ?> focus:border-gold-400 focus:outline-none transition-all">
                                 <button type="button" id="btn-gen-sku" class="px-3 py-2 bg-white/5 hover:bg-white/10 text-gold-400 text-xs font-semibold rounded-xl border border-white/10 hover:border-gold-400/40 transition-all shrink-0">
                                     Générer
                                 </button>
                             </div>
+                            <?php if ($err = error('sku')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                         </div>
                     </div>
                 </div>
@@ -153,14 +160,15 @@
                     <!-- Photo 1 (Principale) -->
                     <div class="space-y-2.5">
                         <label class="block text-xs font-semibold text-gray-300" for="product-image-file">
-                            Photo 1 — Principale (JPG, PNG, WebP)
+                            Photo 1 — Principale (JPG, PNG, WebP, AVIF)
                         </label>
-                        <div class="w-full h-40 rounded-2xl bg-[#12141c] border border-dashed border-white/20 flex flex-col items-center justify-center overflow-hidden relative group" id="preview-container">
+                        <div class="w-full h-40 rounded-2xl bg-[#12141c] border border-dashed <?= error('image') ? 'border-rose-500' : 'border-white/20' ?> flex flex-col items-center justify-center overflow-hidden relative group" id="preview-container">
                             <img id="image-preview" src="<?= asset('images/products/sneakers-3d.png') ?>" alt="Prévisualisation Photo 1" class="w-full h-full object-contain p-2">
                         </div>
-                        <input type="file" name="image" id="product-image-file" accept="image/*" 
+                        <input type="file" name="image" id="product-image-file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/*" 
                                class="w-full text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-black hover:file:bg-gold-400 file:cursor-pointer cursor-pointer">
-                        <span class="text-[10px] text-gray-500 block">Affichée en premier sur les cartes et la fiche produit (max 5 Mo).</span>
+                        <span id="image-status-1" class="text-[10px] text-gray-500 block">Affichée en premier sur les cartes et la fiche produit (compression auto si volumineuse).</span>
+                        <?php if ($err = error('image')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                     </div>
 
                     <!-- Photo 2 (Secondaire optionnelle) -->
@@ -168,13 +176,14 @@
                         <label class="block text-xs font-semibold text-gray-300" for="product-image-file-2">
                             Photo 2 — Vue secondaire (Optionnelle)
                         </label>
-                        <div class="w-full h-36 rounded-2xl bg-[#12141c] border border-dashed border-white/15 flex flex-col items-center justify-center overflow-hidden relative" id="preview-container-2">
+                        <div class="w-full h-36 rounded-2xl bg-[#12141c] border border-dashed <?= error('image_2') ? 'border-rose-500' : 'border-white/15' ?> flex flex-col items-center justify-center overflow-hidden relative" id="preview-container-2">
                             <img id="image-preview-2" src="" alt="Prévisualisation Photo 2" class="hidden w-full h-full object-contain p-2">
                             <span id="image-placeholder-2" class="text-[11px] text-slate-500 px-4 text-center">Aucune 2e photo sélectionnée</span>
                         </div>
-                        <input type="file" name="image_2" id="product-image-file-2" accept="image/*" 
+                        <input type="file" name="image_2" id="product-image-file-2" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/*" 
                                class="w-full text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-white/10 file:text-white hover:file:bg-sky-500/30 file:cursor-pointer cursor-pointer">
-                        <span class="text-[10px] text-gray-500 block">Angle différent, détail ou vue portée (max 5 Mo).</span>
+                        <span id="image-status-2" class="text-[10px] text-gray-500 block">Angle différent, détail ou vue portée (compression auto si volumineuse).</span>
+                        <?php if ($err = error('image_2')): ?><p class="text-[11px] text-rose-400 mt-1"><?= e($err) ?></p><?php endif; ?>
                     </div>
                 </div>
 
@@ -250,27 +259,89 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 2. Prévisualisation des 2 images
-    const bindPreview = (inputId, imgId, placeholderId) => {
+    // 2. Prévisualisation & optimisation auto des 2 images (évite les rejets de taille serveur sur mobile)
+    const SAFE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    const MAX_RAW_BYTES = 1500 * 1024; // 1.5 Mo -> compresse auto pour rester sous les limites hébergeur (2 Mo)
+    const MAX_DIM = 1600;
+
+    const optimizeImageIfNeeded = (file, statusEl) => new Promise((resolve) => {
+        const needsResize = file.size > MAX_RAW_BYTES;
+        const needsConvert = file.type && !SAFE_TYPES.includes(file.type.toLowerCase());
+        if (!needsResize && !needsConvert) {
+            if (statusEl) {
+                statusEl.textContent = `Photo prête (${Math.max(1, Math.round(file.size / 1024))} Ko).`;
+                statusEl.className = 'text-[10px] text-emerald-400 block';
+            }
+            resolve(file);
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => resolve(file);
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onerror = () => resolve(file);
+            img.onload = () => {
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (w > MAX_DIM || h > MAX_DIM) {
+                    const ratio = Math.min(MAX_DIM / w, MAX_DIM / h);
+                    w = Math.max(1, Math.round(w * ratio));
+                    h = Math.max(1, Math.round(h * ratio));
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) { resolve(file); return; }
+                ctx.drawImage(img, 0, 0, w, h);
+
+                const isPng = (file.type || '').toLowerCase() === 'image/png';
+                const targetMime = isPng ? 'image/webp' : 'image/jpeg';
+                const targetExt = isPng ? 'webp' : 'jpg';
+                canvas.toBlob((blob) => {
+                    if (!blob) { resolve(file); return; }
+                    const baseName = (file.name || 'photo').replace(/\.[^.]+$/, '');
+                    const optimized = new File([blob], `${baseName}.${targetExt}`, { type: blob.type || targetMime });
+                    if (statusEl) {
+                        statusEl.textContent = `Optimisée automatiquement : ${Math.max(1, Math.round(optimized.size / 1024))} Ko (prête à enregistrer).`;
+                        statusEl.className = 'text-[10px] text-emerald-400 block';
+                    }
+                    resolve(optimized);
+                }, targetMime, 0.85);
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    const bindPreview = (inputId, imgId, placeholderId, statusId) => {
         const inp = document.getElementById(inputId);
         const img = document.getElementById(imgId);
         const ph = placeholderId ? document.getElementById(placeholderId) : null;
+        const statusEl = statusId ? document.getElementById(statusId) : null;
         if (!inp || !img) return;
-        inp.addEventListener('change', function () {
+        inp.addEventListener('change', async function () {
             const file = this.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    img.src = e.target.result;
-                    img.classList.remove('hidden');
-                    ph?.classList.add('hidden');
-                };
-                reader.readAsDataURL(file);
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                ph?.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+
+            const processed = await optimizeImageIfNeeded(file, statusEl);
+            if (processed !== file && typeof DataTransfer !== 'undefined') {
+                const dt = new DataTransfer();
+                dt.items.add(processed);
+                inp.files = dt.files;
             }
         });
     };
-    bindPreview('product-image-file', 'image-preview', null);
-    bindPreview('product-image-file-2', 'image-preview-2', 'image-placeholder-2');
+    bindPreview('product-image-file', 'image-preview', null, 'image-status-1');
+    bindPreview('product-image-file-2', 'image-preview-2', 'image-placeholder-2', 'image-status-2');
 });
 </script>
 

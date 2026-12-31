@@ -15,6 +15,18 @@ use App\Models\Product;
 
 class ProductController extends Controller
 {
+    private const FIELD_LABELS = [
+        'name' => 'Nom du produit',
+        'sku' => 'Référence SKU',
+        'category_id' => 'Catégorie',
+        'brand_id' => 'Marque',
+        'price' => 'Prix standard',
+        'sale_price' => 'Prix promotionnel',
+        'stock' => 'Quantité en stock',
+        'short_description' => 'Description courte',
+        'description' => 'Description complète',
+    ];
+
     public function index(Request $request): Response
     {
         $products = Database::fetchAll(
@@ -45,24 +57,19 @@ class ProductController extends Controller
 
     public function store(Request $request): Response
     {
-        $payload = $request->all();
-        if (empty($payload['sku'])) {
-            $name = (string) ($payload['name'] ?? 'PROD');
-            $prefix = strtoupper(substr((string) preg_replace('/[^A-Za-z0-9]/', '', $name), 0, 3)) ?: 'EB';
-            $payload['sku'] = $prefix . '-' . random_int(1000, 9999);
-        }
+        $payload = self::normalizePayload($request->all(), true);
 
         $v = Validator::make($payload, [
             'name' => 'required|string|max:255',
             'sku' => 'required|string|max:100|unique:products,sku',
-            'category_id' => 'required|integer',
-            'brand_id' => 'nullable|integer',
+            'category_id' => 'required|integer|exists:categories,id',
+            'brand_id' => 'nullable|integer|exists:brands,id',
             'price' => 'required|numeric|min:0',
             'sale_price' => 'nullable|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'short_description' => 'nullable|string',
             'description' => 'nullable|string',
-        ]);
+        ], self::FIELD_LABELS);
         if ($v->fails()) {
             throw new ValidationException($v->errors());
         }
@@ -81,14 +88,14 @@ class ProductController extends Controller
         $validated['is_promo'] = $request->input('is_promo') ? 1 : 0;
         $validated['min_stock'] = 2;
 
-        // Secure MIME-verified image uploads (up to 2 photos, max 5 MB each)
+        // Secure MIME-verified image uploads (up to 2 photos, max 8 MB each)
         $uploadDir = self::resolveProductImageDir();
         $uploadedMain = FileUpload::storeImage(
             $request->file('image'),
             $uploadDir,
             'products',
             'prod',
-            5242880,
+            8388608,
             'image'
         );
         $uploadedSecond = FileUpload::storeImage(
@@ -96,7 +103,7 @@ class ProductController extends Controller
             $uploadDir,
             'products',
             'prod2',
-            5242880,
+            8388608,
             'image_2'
         );
         $validated['main_image'] = $uploadedMain ?? 'products/sneakers-3d.png';
@@ -144,30 +151,35 @@ class ProductController extends Controller
             $this->abort(404, 'Produit introuvable.');
         }
 
-        $validated = $this->validate($request, [
+        $payload = self::normalizePayload($request->all(), false);
+        $v = Validator::make($payload, [
             'name' => 'required|string|max:255',
             'sku' => "required|string|max:100|unique:products,sku,{$id}",
-            'category_id' => 'required|integer',
-            'brand_id' => 'nullable|integer',
+            'category_id' => 'required|integer|exists:categories,id',
+            'brand_id' => 'nullable|integer|exists:brands,id',
             'price' => 'required|numeric|min:0',
             'sale_price' => 'nullable|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'short_description' => 'nullable|string',
             'description' => 'nullable|string',
-        ]);
+        ], self::FIELD_LABELS);
+        if ($v->fails()) {
+            throw new ValidationException($v->errors());
+        }
+        $validated = $v->validated();
 
         $validated['is_popular'] = $request->input('is_popular') ? 1 : 0;
         $validated['is_featured'] = $request->input('is_featured') ? 1 : 0;
         $validated['is_promo'] = $request->input('is_promo') ? 1 : 0;
 
-        // Secure MIME-verified image uploads (up to 2 photos, max 5 MB each)
+        // Secure MIME-verified image uploads (up to 2 photos, max 8 MB each)
         $uploadDir = self::resolveProductImageDir();
         $uploadedMain = FileUpload::storeImage(
             $request->file('image'),
             $uploadDir,
             'products',
             'prod',
-            5242880,
+            8388608,
             'image'
         );
         if ($uploadedMain !== null) {
@@ -179,7 +191,7 @@ class ProductController extends Controller
             $uploadDir,
             'products',
             'prod2',
-            5242880,
+            8388608,
             'image_2'
         );
         $removeSecond = (bool) $request->input('remove_image_2');
@@ -212,13 +224,49 @@ class ProductController extends Controller
     }
 
     /**
+     * Cleans human-entered numeric strings (spaces, NBSP, FCFA suffix, comma decimals)
+     * and generates a guaranteed-unique SKU when left empty on product creation.
+     */
+    public static function normalizePayload(array $payload, bool $autoGenerateSku = false): array
+    {
+        $clean = $payload;
+
+        foreach (['price', 'sale_price'] as $numField) {
+            if (isset($clean[$numField]) && is_string($clean[$numField])) {
+                $val = preg_replace('/[\s\x{00A0}\x{202F}]+/u', '', $clean[$numField]) ?? $clean[$numField];
+                $val = preg_replace('/(fcfa|cfa)$/i', '', $val) ?? $val;
+                $val = str_replace(',', '.', $val);
+                $clean[$numField] = $val;
+            }
+        }
+
+        if (isset($clean['stock']) && is_string($clean['stock'])) {
+            $clean['stock'] = preg_replace('/[\s\x{00A0}\x{202F}]+/u', '', $clean['stock']) ?? $clean['stock'];
+        }
+
+        if ($autoGenerateSku && trim((string) ($clean['sku'] ?? '')) === '') {
+            $name = (string) ($clean['name'] ?? 'PROD');
+            $prefix = strtoupper(substr((string) preg_replace('/[^A-Za-z0-9]/', '', $name), 0, 3)) ?: 'EB';
+            $candidate = $prefix . '-' . random_int(1000, 9999);
+            $attempts = 0;
+            while ($attempts < 10 && (int) Database::value('SELECT COUNT(*) FROM products WHERE sku = :sku', ['sku' => $candidate]) > 0) {
+                $candidate = $prefix . '-' . random_int(10000, 99999);
+                $attempts++;
+            }
+            $clean['sku'] = $candidate;
+        }
+
+        return $clean;
+    }
+
+    /**
      * Resolves product images directory on both Laragon (public/assets/images/products)
      * and flattened shared hosting (htdocs/assets/images/products).
      */
     private static function resolveProductImageDir(): string
     {
         $root = dirname(__DIR__, 3);
-        if (is_dir($root . '/public/assets/images')) {
+        if (is_dir($root . '/public/assets/images') && is_file($root . '/public/index.php')) {
             return $root . '/public/assets/images/products';
         }
         return $root . '/assets/images/products';

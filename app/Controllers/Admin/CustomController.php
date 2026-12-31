@@ -53,7 +53,7 @@ class CustomController extends Controller
             self::resolveCustomImageDir(),
             'custom',
             'skin',
-            5242880,
+            8388608,
             'image'
         );
         if ($uploadedImg !== null) {
@@ -102,7 +102,7 @@ class CustomController extends Controller
             self::resolveCustomImageDir(),
             'custom',
             'skin',
-            5242880,
+            8388608,
             'image'
         );
         if ($uploadedImg !== null) {
@@ -166,7 +166,7 @@ class CustomController extends Controller
     private static function resolveCustomImageDir(): string
     {
         $root = dirname(__DIR__, 3);
-        if (is_dir($root . '/public/assets/images')) {
+        if (is_dir($root . '/public/assets/images') && is_file($root . '/public/index.php')) {
             return $root . '/public/assets/images/custom';
         }
         return $root . '/assets/images/custom';
