@@ -15,9 +15,15 @@
     <meta property="og:image" content="<?= asset('images/og-default.jpg') ?>">
     <meta property="og:type" content="website">
 
-    <!-- Favicon -->
+    <!-- PWA & Favicon -->
+    <link rel="manifest" href="<?= route('pwa.manifest') ?>">
+    <meta name="theme-color" content="#030926">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Élite Business">
     <link rel="icon" type="image/png" sizes="32x32" href="<?= asset('images/favicon-32.png') ?>">
-    <link rel="apple-touch-icon" href="<?= asset('images/favicon.png') ?>">
+    <link rel="apple-touch-icon" sizes="192x192" href="<?= asset('images/icon-192.png') ?>">
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,5 +321,14 @@
     <script src="<?= asset('js/three.min.js') ?>"></script>
     <script src="<?= asset('js/elite3d.js') ?>"></script>
     <script src="<?= asset('js/app.js') ?>"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('<?= route('pwa.sw') ?>', {
+                    scope: <?= json_encode(rtrim(parse_url(url('/'), PHP_URL_PATH) ?: '/', '/') . '/') ?>
+                }).catch(() => {});
+            });
+        }
+    </script>
 </body>
 </html>

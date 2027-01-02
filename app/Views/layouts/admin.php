@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($metaTitle ?? 'Administration | Élite Business') ?></title>
     <meta name="csrf-token" content="<?= csrf_token() ?>">
+    <link rel="manifest" href="<?= route('pwa.manifest') ?>">
+    <meta name="theme-color" content="#030926">
     <link rel="icon" type="image/png" sizes="32x32" href="<?= asset('images/favicon-32.png') ?>">
+    <link rel="apple-touch-icon" sizes="192x192" href="<?= asset('images/icon-192.png') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
     <script src="<?= asset('js/chart.min.js') ?>"></script>

@@ -143,4 +143,74 @@ class PageController extends Controller
             'metaTitle' => 'Politique de Confidentialité | Elite Business'
         ]);
     }
+
+    public function manifest(Request $request): Response
+    {
+        $homeUrl = rtrim(url('/'), '/') . '/';
+        $manifest = [
+            'id' => $homeUrl,
+            'name' => 'Élite Business — Boutique 3.0 Dakar',
+            'short_name' => 'Élite Business',
+            'description' => 'High-Tech, Chaussures & Sneakers, Mode, Accessoires, Customisation et Maison à Dakar.',
+            'start_url' => $homeUrl,
+            'scope' => $homeUrl,
+            'display' => 'standalone',
+            'orientation' => 'portrait-primary',
+            'background_color' => '#030926',
+            'theme_color' => '#030926',
+            'lang' => 'fr',
+            'icons' => [
+                [
+                    'src' => asset('images/icon-192.png'),
+                    'sizes' => '192x192',
+                    'type' => 'image/png',
+                    'purpose' => 'any maskable',
+                ],
+                [
+                    'src' => asset('images/icon-512.png'),
+                    'sizes' => '512x512',
+                    'type' => 'image/png',
+                    'purpose' => 'any maskable',
+                ],
+            ],
+        ];
+
+        return (new Response(
+            json_encode($manifest, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?: '{}',
+            200
+        ))
+            ->header('Content-Type', 'application/manifest+json; charset=utf-8')
+            ->header('Cache-Control', 'no-cache, must-revalidate');
+    }
+
+    public function serviceWorker(Request $request): Response
+    {
+        $js = <<<'JS'
+const CACHE_NAME = 'elite-business-pwa-v1';
+
+self.addEventListener('install', () => {
+    self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys().then((keys) =>
+            Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+        ).then(() => self.clients.claim())
+    );
+});
+
+self.addEventListener('fetch', (event) => {
+    if (event.request.method !== 'GET') {
+        return;
+    }
+    event.respondWith(fetch(event.request));
+});
+JS;
+
+        return (new Response($js, 200))
+            ->header('Content-Type', 'application/javascript; charset=utf-8')
+            ->header('Service-Worker-Allowed', '/')
+            ->header('Cache-Control', 'no-cache, no-store, must-revalidate');
+    }
 }

@@ -65,3 +65,7 @@ $router->post('/customisation', [PageController::class, 'postCustom'], 'custom.p
 $router->get('/faq', [PageController::class, 'faq'], 'faq');
 $router->get('/conditions-generales', [PageController::class, 'terms'], 'terms');
 $router->get('/politique-confidentialite', [PageController::class, 'privacy'], 'privacy');
+
+// PWA (Manifest + Service Worker pour ouvrir toujours sur l'Accueil)
+$router->get('/manifest.json', [PageController::class, 'manifest'], 'pwa.manifest');
+$router->get('/sw.js', [PageController::class, 'serviceWorker'], 'pwa.sw');
